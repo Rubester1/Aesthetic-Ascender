@@ -16,4 +16,4 @@ See the [GitHub-flavored MarkDown spec](https://github.github.com/gfm/#task-list
 - [ ] Finish keybind voting system
   - [ ] Implement GDSync for voting system
   - [x] Make functioning keyboard buttons
-  - [ ] Create keybind changing functions
+  - [X] Create keybind changing functions
