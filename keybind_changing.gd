@@ -3,7 +3,6 @@ var keybinds : Dictionary
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	keybinds["A"] = "explode" 
 	keybinds[65] = "placeholder" 
 	rebindkey(OS.find_keycode_from_string("A"))
 	# would bind the A key to the placeholder action 
@@ -16,7 +15,6 @@ func _process(delta: float) -> void:
 func rebindkey(key):
 	var event = InputEventKey.new()
 	event.keycode = key 
-	InputMap.action_add_event(keybinds[event], event)
 	InputMap.add_action(keybinds[key])
 	InputMap.action_add_event(keybinds[key], event)
 
