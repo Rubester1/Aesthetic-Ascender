@@ -1,3 +1,4 @@
+class_name Keybind_changing
 extends Control
 var keybinds : Dictionary = {65 : "Left", 87 : "Jump", 68 : "Right"}
 
@@ -13,11 +14,17 @@ func _process(delta: float) -> void:
 	pass
 
 func bindkey(key, action):
+	if keybinds.values().has(action): #action already bound
+		return 2
+	if keybinds.has(key): #key alr used
+		return 1
+		
 	var event = InputEventKey.new()
 	event.keycode = key 
 	keybinds[key] = action
 	InputMap.add_action(keybinds[key])
 	InputMap.action_add_event(keybinds[key], event)
+	return true
 
 func rebindkey(key, action):
 	var event = InputEventKey.new()
