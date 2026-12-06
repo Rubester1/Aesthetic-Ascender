@@ -3,7 +3,7 @@
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
 
-@export var walljump_force: int = 300
+@export var walljump_force: int = 100
 
 @export var SPEED = 450.0
 @export var JUMP_VELOCITY = -500.0
@@ -15,6 +15,8 @@ var TWIRL_CD: float = 2.0 # CD = Cooldown
 var STAMINA: int = 100
 var facing_direction: String = \"\"
 # var calculate_velocity_x: bool = true
+var disable_left: bool = false
+var disable_right: bool = false
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
 func _physics_process(delta: float) -> void:
@@ -42,11 +44,19 @@ func _physics_process(delta: float) -> void:
 			# Also give them a jump
 			if Input.is_action_just_pressed(\"Jump\"):
 				wjtimer.start()
-				
-			if not wjtimer.is_stopped():
+				#velocity.y = JUMP_VELOCITY + 100
 				match facing_direction:
-					\"Left\": velocity += Vector2(walljump_force, JUMP_VELOCITY)
-					\"Right\": velocity += Vector2(-walljump_force, JUMP_VELOCITY)
+					\"Left\": 
+						velocity += Vector2(walljump_force, JUMP_VELOCITY)
+						#disable_left = true
+						#disable_right = false
+					\"Right\": 
+						velocity += Vector2(-walljump_force, JUMP_VELOCITY)
+						#disable_right = true
+						#disable_left = false
+				
+			#if not wjtimer.is_stopped():
+				
 				
 		else:
 			velocity += GRAVITY * delta
@@ -66,11 +76,18 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis(\"Left\", \"Right\")
-	if wjtimer.is_stopped():
-		if direction:
-			velocity.x = direction * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+	print(direction)
+	#if direction == -1 and disable_left == true:
+		#move_and_slide()
+		#return
+	#if direction == 1 and disable_right == true:
+		#move_and_slide()
+		#return
+	
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 	move_and_slide()
 
@@ -83,6 +100,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_wj_timer_timeout() -> void:
+	#disable_left = false
+	#disable_right = false
 	wjtimer.stop()
 "
 
@@ -106,6 +125,6 @@ shape = SubResource("CapsuleShape2D_yf5fn")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673468672]
 
 [node name="WJTimer" type="Timer" parent="." unique_id=775025963]
-wait_time = 0.2
+wait_time = 0.5
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
