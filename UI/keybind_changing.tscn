@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpwg0rtt8eqgr"]
 
-[ext_resource type="Script" uid="uid://bul0ms6ome8sf" path="res://keybind_changing.gd" id="1_k0la5"]
+[ext_resource type="Script" uid="uid://bul0ms6ome8sf" path="res://Assets/Scripts/keybind_changing.gd" id="1_k0la5"]
 
 [node name="KeybindChanging" type="Control" unique_id=450325654]
 layout_mode = 3
