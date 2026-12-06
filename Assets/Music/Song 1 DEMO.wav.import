@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4cpc6dmaoyto"
+path="res://.godot/imported/Song 1 DEMO.wav-c750920737a53fa6885476c86ccf3dcf.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Song 1 DEMO.wav"
+dest_files=["res://.godot/imported/Song 1 DEMO.wav-c750920737a53fa6885476c86ccf3dcf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
