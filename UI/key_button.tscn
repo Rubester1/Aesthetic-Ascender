@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cnrctvqkie210"]
+
+[node name="Key" type="Button" unique_id=302548417]
+custom_minimum_size = Vector2(150, 150)
+offset_right = 8.0
+offset_bottom = 8.0
+text = "A"
