@@ -13,7 +13,7 @@ config_version=5
 config/name="Tower Rougelike Cranked to 11"
 run/main_scene="uid://5qakai484bfa"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://Assets/Textures/icon.svg"
 
 [display]
 
@@ -52,6 +52,10 @@ Groundslam={
 "events": []
 }
 Slide={
+"deadzone": 0.2,
+"events": []
+}
+Sprint={
 "deadzone": 0.2,
 "events": []
 }

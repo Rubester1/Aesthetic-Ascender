@@ -2,7 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ciausmmckn74i" path="res://Assets/Objects/tower_tileset.tscn" id="1_bk3v5"]
 [ext_resource type="PackedScene" uid="uid://cvi07j2k371ar" path="res://Game/player.tscn" id="2_1r4le"]
-[ext_resource type="PackedScene" uid="uid://fbqgw86civ6f" path="res://keybind_changing.tscn" id="3_7raqb"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="PackedScene" uid="uid://cpwg0rtt8eqgr" path="res://UI/keybind_changing.tscn" id="3_7raqb"]
+>>>>>>> Stashed changes
 
 [node name="Game" type="Node2D" unique_id=1426227972]
 

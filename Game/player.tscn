@@ -3,38 +3,87 @@
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
 
+@export var walljump_force: int = 300
 
-const SPEED = 450.0
-const JUMP_VELOCITY = -500.0
+@export var SPEED = 450.0
+@export var JUMP_VELOCITY = -500.0
 var GRAVITY = Vector2(0, 980)
 
 var COYOTE_DURATION: float = 0.12
 var COYOTE_TIME: float = 0.0
+var TWIRL_CD: float = 2.0 # CD = Cooldown
+var STAMINA: int = 100
+var facing_direction: String = \"\"
+# var calculate_velocity_x: bool = true
+@onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if is_on_floor():
 		COYOTE_TIME = 0.12
+	
 	elif not is_on_floor():
-		velocity += GRAVITY * delta
+		## GROUNDSLAM CODE (working)
+		#if Input.is_action_just_pressed(\"Groundslam\"):
+			#velocity.y = 2000
+		
+		
+		# WALLJUMP CODE
+		if is_on_wall_only() and velocity.y > 0 and (Input.is_action_pressed(\"Left\") or Input.is_action_pressed(\"Right\")):
+			velocity.y = 100
+			
+			# Check which wall the player is facing
+			if Input.is_action_pressed(\"Left\"):
+				facing_direction = \"Left\"
+			elif Input.is_action_pressed(\"Right\"):
+				facing_direction = \"Right\"
+			
+			# When the player jumps, send them in the opposite direction horizontally
+			# Also give them a jump
+			if Input.is_action_just_pressed(\"Jump\"):
+				wjtimer.start()
+				
+			if not wjtimer.is_stopped():
+				match facing_direction:
+					\"Left\": velocity += Vector2(walljump_force, JUMP_VELOCITY)
+					\"Right\": velocity += Vector2(-walljump_force, JUMP_VELOCITY)
+				
+		else:
+			velocity += GRAVITY * delta
+		
 		COYOTE_TIME -= delta
 		
+		## TWIRL CODE (missing its cooldown timer)
+		#if Input.is_action_just_pressed(\"Twirl\") and TWIRL_CD == 0.0:
+			## Temporarily reduce velocity, like in the Mario games!
+			#velocity.y -= 0.9 * velocity.y
 	
-
 	# Handle jump.
 	if Input.is_action_just_pressed(\"Jump\") and COYOTE_TIME > 0:
 		velocity.y = JUMP_VELOCITY
 		COYOTE_TIME = 0.0
-
+	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis(\"Left\", \"Right\")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	if wjtimer.is_stopped():
+		if direction:
+			velocity.x = direction * SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+	
 	move_and_slide()
+
+#func _process(_delta: float) -> void:
+	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
+	#if TWIRL_CD != 2.0:
+		#TWIRL_CD += 0.1
+
+
+
+
+func _on_wj_timer_timeout() -> void:
+	wjtimer.stop()
 "
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
@@ -55,3 +104,8 @@ mesh = SubResource("CapsuleMesh_g4v7s")
 shape = SubResource("CapsuleShape2D_yf5fn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673468672]
+
+[node name="WJTimer" type="Timer" parent="." unique_id=775025963]
+wait_time = 0.2
+
+[connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
