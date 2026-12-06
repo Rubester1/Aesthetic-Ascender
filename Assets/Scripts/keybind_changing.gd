@@ -6,7 +6,6 @@ func _ready() -> void:
 	bindallkeys()
 	#bindkey(OS.find_keycode_from_string("A"), "Left")
 	# would bind the A key to the placeholder action 
-	swapkeys(65, 68)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -39,7 +38,6 @@ func swapkeys(key1, key2):
 	InputMap.erase_action(keybinds[key2])
 	bindkey(key1, event2)
 	bindkey(key2, event1)
-
 
 func _input(event):
 	if InputMap.action_get_events("placeholder") and Input.is_action_just_pressed("placeholder"):
