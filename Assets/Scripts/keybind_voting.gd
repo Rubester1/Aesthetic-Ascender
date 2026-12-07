@@ -71,6 +71,11 @@ func close_vote() -> void:
 			winkey = k
 			status = 2
 			return
-		
+	status = 3
 	
-	
+#to whoever is linking this to ui:
+	#winkey is the key that won and was bound
+	#status 0 means taht there is no vote
+	#status 1 print sec remaining or whatever
+	#status 2 key was bound, print that "Action was bound to key"
+	#status 3 vote failed, reattempt the vote
