@@ -2,77 +2,97 @@ extends Control
 
 #idk how to link between different machines on network/not done yet
 
+@export var vote_time: float = 15.0
+signal vote_ended(winner: Key)
 
+var votes: Dictionary[int, Key]
+## Action being voted on
+var actionvon: String = ""
+var keybind_interface: Keybind_changing
+var status: VoteStatus = VoteStatus.NO_VOTE
+var BindStatus := keybind_interface.BindStatus
 
-var votes: Dictionary
-var is_open := false
-var time_left := 0.0
-var actionvon: String = "" #action being voted on
-var link: Keybind_changing
-var winkey := ""
-var status = 0
+enum VoteStatus {
+	NO_VOTE,
+	IN_PROGRESS,
+	SUCCESS,
+	FAILED
+}
 
-#0 -> no vote rn
-#1 ->vote rn
-#2 -> sucessful vote
-#3 -> failed vote 
-
-func _ready() -> void:
-	pass
-	
-
-func _process(delta: float) -> void: #should count down timer someone check 
-	if not is_open:
-		return
-	time_left -= delta
-	if time_left <= 0.0:
-		close_vote()
-
+## Starts a new vote. Returns `true` iff the vote is created.
 func start_vote(action) -> bool:
-	if is_open or link.keybinds.values().has(action): #if action alr exists or another vote is open
+	# Failure cases:
+	if _is_open():
 		return false
+	if _is_bound(action):
+		status = VoteStatus.FAILED
+		return false
+	
 	actionvon = action
 	votes.clear()
-	is_open = true
-	time_left = 15.0
-	status = 1
-	return true
 	
+	# Start vote timer
+	var timer = get_tree().create_timer(vote_time)
+	timer.timeout.connect(close_vote)
+	
+	status = VoteStatus.IN_PROGRESS
+	return true
+
 func _on_keyboard_key_pressed(key: String) -> void: #idk what this is it was here before
 	print(key)
 
-func cast_vote(voter_id, key) -> bool: #link to whatever causes the vote to be cast
-	if not is_open or key == KEY_NONE:
+## Casts a vote, returns `true` iff the vote is successful.
+## `client_id` is the Client ID provided by GDSync.
+func cast_vote(client_id: int, key: Key) -> bool: #link to whatever causes the vote to be cast
+	if not _is_open() or key == KEY_NONE:
 		return false
-	if votes.get(voter_id) == key:
+	if votes.get(client_id) == key:
 		return false
-	votes[voter_id] = key #make it so this is shared with other players
+	votes[client_id] = key #make it so this is shared with other players
 	return true;
 
-func get_tally() -> Dictionary:
-	var tally: Dictionary = {}
-	for v in votes:
-		var k = votes[v]
-		tally[k] = tally.get(k,0) + 1
+## Tallies up the votes to create a count dict.
+func get_tally() -> Dictionary[Key, int]:
+	var tally: Dictionary[Key, int] = {}
+	for voter in votes:
+		var key_name = votes[voter]
+		tally[key_name] = tally.get(key_name,0) + 1
 	return tally
 
+## Closes the votes. Silently fails if no vote is open.
 func close_vote() -> void:
-	if not is_open:
+	if not _is_open():
 		return
-	is_open = false
 	
-	var tally := get_tally()
-	var ranktally: Array = tally.keys()
-	ranktally.shuffle()
-	ranktally.sort_custom(func(a,b): return tally[a] > tally[b]) #sorts all the votes from largest # of votes to lowest # votes (shuffle before serves for tiebreakers)
+	var tally: Dictionary[Key, int] = get_tally()
+	var keys_ranked: Array[Key] = tally.keys()
 	
-	for k in ranktally:
-		if link.bindkey(k, actionvon) == 0:
-			winkey = k
-			status = 2
+	# sort all the keys in descending order by no. of votes
+	# (shuffle serves for tiebreakers)
+	keys_ranked.shuffle()
+	keys_ranked.sort_custom(func(a,b): return tally[a] > tally[b])
+	
+	# Not sure if we want it to cycle through other keys if the first fails...
+	# - George
+	for key in keys_ranked:
+		if _attempt_keybind(key, actionvon):
+			vote_ended.emit(key)
+			status = VoteStatus.SUCCESS
 			return
-	status = 3
-	
+	status = VoteStatus.FAILED
+
+## Helper func. Returns `true` iff an action is already bound.
+func _is_bound(action: String) -> bool:
+	return keybind_interface.keybinds.values().has(action)
+
+## Helper func. Attempts to bind `key` to `action`. Returns `true` iff binding is successful.
+func _attempt_keybind(key: Key, action: String) -> bool:
+	return keybind_interface.bindkey(key, actionvon) == BindStatus.SUCCESS
+
+## Helper func. Returns `true` iff a vote is in progress.
+func _is_open() -> bool:
+	return status == VoteStatus.IN_PROGRESS
+
 #to whoever is linking this to ui:
 	#winkey is the key that won and was bound
 	#status 0 means taht there is no vote
