@@ -17,7 +17,7 @@ func _ready() -> void:
 		push_warning("No cursor assigned")
 		return
 	ctimer = Timer.new()
-	ctimer.wait_time = 15.0
+	ctimer.wait_time = 1
 	ctimer.autostart = true
 	ctimer.timeout.connect(next_cursor)
 	add_child(ctimer)
