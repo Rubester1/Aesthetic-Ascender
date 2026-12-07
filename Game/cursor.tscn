@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://mc2v73ew2f72"]
+
+[ext_resource type="Script" uid="uid://dk8qx5wusvmrr" path="res://Assets/Scripts/cursor_cycling.gd" id="1_fc0hy"]
+
+[node name="Cursor" type="Node" unique_id=972393314]
+
+[node name="CursorNode" type="Node" parent="." unique_id=85929782]
+script = ExtResource("1_fc0hy")
