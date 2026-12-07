@@ -19,6 +19,9 @@ var disable_left: bool = false
 var disable_right: bool = false
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
+func _ready() -> void: #test for cursor cycling
+	CursorNode.ctimer.start()
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if is_on_floor():
