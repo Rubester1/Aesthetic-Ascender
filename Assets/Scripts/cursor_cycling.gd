@@ -13,8 +13,9 @@ var cindex := 0
 var ctimer: Timer
 
 func _ready() -> void:
-
-
+	if cursors.is_empty():
+		push_warning("No cursor assigned")
+		return
 	ctimer = Timer.new()
 	ctimer.wait_time = 15.0
 	ctimer.autostart = true
@@ -24,10 +25,14 @@ func _ready() -> void:
 	apply_cursor()
 	
 func next_cursor() -> void:
+	if cursors.is_empty():
+		return
 	cindex = (cindex + 1) % cursors.size()
 	apply_cursor()
 
 func set_cursor(i: int) -> void:
+	if cursors.is_empty():
+		return
 	cindex = i
 	apply_cursor()
 
