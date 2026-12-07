@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://br4yoppc30nxn"]
+
+[ext_resource type="Texture2D" uid="uid://dc2hxs84kx5ou" path="res://Assets/Textures/Slime.png" id="1_7iv56"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(39, 25)
+
+[node name="Slime" type="StaticBody2D" unique_id=750667867]
+
+[node name="Slime" type="Sprite2D" parent="." unique_id=1256594300]
+texture = ExtResource("1_7iv56")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1626936868]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_g4v7s")
