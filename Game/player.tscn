@@ -125,8 +125,6 @@ mesh = SubResource("CapsuleMesh_g4v7s")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502819135]
 shape = SubResource("CapsuleShape2D_yf5fn")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=673468672]
-
 [node name="WJTimer" type="Timer" parent="." unique_id=775025963]
 wait_time = 0.5
 
