@@ -29,28 +29,19 @@ var disable_right: bool = false
 
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
+# ALL WEAPONS
 var mouse_pos = get_global_mouse_position()
 var current_weapon: String = \"Sword\"
 var sword_cd: bool = false
+var bow_cd: bool = false
 var damage_amount: float = 5.0
-
-
-# Handling the weapons and their respective attack animations
 
 var sword_unlocked: bool = true
 var bow_unlocked: bool = true
 
-
 # SWORD
 @onready var SwordHandle: Node2D = $\"Flippables/SwordHandle\"
 @onready var SwordHitbox: Area2D = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
-
-#var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-#var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", 90, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-#var sword_specialtween: Tween = create_tween()
-
-# BOW
-@onready var Bow: Node2D = $\"Flippables/Bow\"
 
 func disable_sword_collider():
 	SwordHitbox.monitorable = false
@@ -61,14 +52,15 @@ func enable_sword_collider():
 	SwordHitbox.monitoring = true
 
 # BOW
+@onready var Bow: Node2D = $\"Flippables/Bow\"
+@onready var BowString: AnimatedSprite2D = Bow.get_node(\"BowString\")
+
 #var bow_maintween: Tween = create_tween()
 #var bow_specialtween: Tween = create_tween()
 
 # BOMB
 #var bomb_maintween: Tween = create_tween()
 #var bomb_specialtween: Tween = create_tween()
-
-
 
 func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
@@ -170,7 +162,7 @@ func _process(_delta: float) -> void:
 	if mouse_pos.x > position.x: $Flippables.scale.x = 1; facing_direction = 1
 	elif mouse_pos.x < position.x: $Flippables.scale.x = -1; facing_direction = -1
 	
-	#Sword Logicccccc
+	# Sword Logicccccc
 	if current_weapon == \"Sword\":
 		
 		# Remember to do 3 things: Start the CD, enable the collider, and set the damage amount
@@ -212,6 +204,28 @@ func _process(_delta: float) -> void:
 			await sword_resettween.finished
 			
 			sword_cd = false
+	
+	# Bow Logicccccc
+	elif current_weapon == \"Bow\":
+		if Input.is_action_just_pressed(\"MainAttack\") and not bow_cd:
+			pass
+		elif Input.is_action_just_pressed(\"SpecialAttack\") and not bow_cd:
+			pass
+	
+	#elif current_weapon == \"Sword\":
+	#	if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
+	#		pass
+	#	elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
+	#		pass
+	
+	#elif current_weapon == \"Sword\":
+	#	if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
+	#		pass
+	#	elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
+	#		pass
+	
+	
+	
 
 
 
@@ -348,7 +362,7 @@ position = Vector2(15, 0)
 rotation = 1.0298684
 scale = Vector2(1.25, 1.25)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Flippables/Bow" unique_id=725723143]
+[node name="BowString" type="AnimatedSprite2D" parent="Flippables/Bow" unique_id=725723143]
 position = Vector2(5.999998, 0.5999994)
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_55vsq")
@@ -356,7 +370,7 @@ animation = &"shoot"
 frame = 4
 frame_progress = 1.0
 
-[node name="PixilLayer4" type="Sprite2D" parent="Flippables/Bow" unique_id=754517106]
+[node name="Bow" type="Sprite2D" parent="Flippables/Bow" unique_id=754517106]
 position = Vector2(5.999998, 0.5999994)
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("6_oyn4x")
