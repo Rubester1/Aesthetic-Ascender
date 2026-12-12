@@ -27,14 +27,28 @@ var sword_cd: bool = false
 
 
 # Handling the weapons and their respective attack animations
-@onready var SwordHandle = $\"Flippables/SwordHandle\"
-@onready var SwordHitbox = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
+
+# SWORD
+@onready var SwordHandle: Node2D = $\"Flippables/SwordHandle\"
+@onready var SwordHitbox: Area2D = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
 
 #var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 #var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", 90, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 #var sword_specialtween: Tween = create_tween()
+
+func disable_sword_collider():
+	SwordHitbox.monitorable = false
+	SwordHitbox.monitoring = false
+
+func enable_sword_collider():
+	SwordHitbox.monitorable = true
+	SwordHitbox.monitoring = true
+
+# BOW
 #var bow_maintween: Tween = create_tween()
 #var bow_specialtween: Tween = create_tween()
+
+# BOMB
 #var bomb_maintween: Tween = create_tween()
 #var bomb_specialtween: Tween = create_tween()
 
@@ -42,6 +56,7 @@ var sword_cd: bool = false
 
 func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
+	disable_sword_collider()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -131,6 +146,7 @@ func _process(_delta: float) -> void:
 		
 		if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
 			sword_cd = true
+			enable_sword_collider()
 			
 			#swing sword
 			var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", PI/2, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
@@ -140,9 +156,11 @@ func _process(_delta: float) -> void:
 			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_resettween.finished
 			
+			disable_sword_collider()
 			sword_cd = false
 		elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
 			sword_cd = true
+			enable_sword_collider()
 			
 			#draw back sword
 			var _sword_specialtween = create_tween().tween_property(SwordHandle, \"rotation\", deg_to_rad(78), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
@@ -160,6 +178,7 @@ func _process(_delta: float) -> void:
 			var _sword_resettween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(15,13), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_resettween.finished
 			
+			disable_sword_collider()
 			sword_cd = false
 
 
@@ -247,6 +266,8 @@ scale = Vector2(1.25, 1.25)
 texture = ExtResource("1_kwoj6")
 
 [node name="Area2D" type="Area2D" parent="Flippables/SwordHandle/Sword" unique_id=1484611568]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flippables/SwordHandle/Sword/Area2D" unique_id=636428347]
 position = Vector2(9.536743e-07, -6.456092)
