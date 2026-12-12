@@ -5,6 +5,8 @@
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
 
+#signal take_damage(amount: float)
+
 @export var walljump_force: int = 100
 
 @export var SPEED = 450.0
@@ -19,11 +21,13 @@ var moving_direction: String = \"\"
 # var calculate_velocity_x: bool = true
 var disable_left: bool = false
 var disable_right: bool = false
+
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
 var mouse_pos = get_global_mouse_position()
 var current_weapon: String = \"Sword\"
 var sword_cd: bool = false
+var damage_amount: float = 5.0
 
 
 # Handling the weapons and their respective attack animations
@@ -65,10 +69,9 @@ func _physics_process(delta: float) -> void:
 		COYOTE_TIME = 0.12
 	
 	elif not is_on_floor():
-		## GROUNDSLAM CODE (working)
-		#if Input.is_action_just_pressed(\"Groundslam\"):
-			#velocity.y = 2000
-		
+		# GROUNDSLAM CODE (working)
+		if Input.is_action_just_pressed(\"Groundslam\"):
+			velocity.y = 2000
 		
 		# WALLJUMP CODE
 		if is_on_wall_only() and velocity.y > 0 and (Input.is_action_pressed(\"Left\") or Input.is_action_pressed(\"Right\")):
@@ -131,6 +134,8 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+var facing_direction: int = 1
+
 func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
 	#if TWIRL_CD != 2.0:
@@ -138,14 +143,16 @@ func _process(_delta: float) -> void:
 	
 	# If the mouse is to the left of the player, look left by mirroring everything visual, and vice versa
 	mouse_pos = get_global_mouse_position()
-	if mouse_pos.x > position.x: $Flippables.scale.x = 1
-	elif mouse_pos.x < position.x: $Flippables.scale.x = -1
+	if mouse_pos.x > position.x: $Flippables.scale.x = 1; facing_direction = 1
+	elif mouse_pos.x < position.x: $Flippables.scale.x = -1; facing_direction = -1
 	
 	#Sword Logicccccc
 	if current_weapon == \"Sword\":
 		
+		# Remember to do 3 things: Start the CD, enable the collider, and set the damage amount
 		if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
 			sword_cd = true
+			damage_amount = 5.0
 			enable_sword_collider()
 			
 			#swing sword
@@ -160,7 +167,7 @@ func _process(_delta: float) -> void:
 			sword_cd = false
 		elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
 			sword_cd = true
-			enable_sword_collider()
+			damage_amount = 20.0
 			
 			#draw back sword
 			var _sword_specialtween = create_tween().tween_property(SwordHandle, \"rotation\", deg_to_rad(78), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
@@ -168,8 +175,10 @@ func _process(_delta: float) -> void:
 			await sword_specialtween2.finished
 			
 			#stab
+			enable_sword_collider()
 			var sword_specialtween3 = create_tween().tween_property(SwordHandle, \"position\", Vector2(13,12), 0.075).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_specialtween3.finished
+			disable_sword_collider()
 			var sword_specialtween4 = create_tween().tween_property(SwordHandle, \"position\", Vector2(0,12), 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_specialtween4.finished
 			
@@ -178,7 +187,6 @@ func _process(_delta: float) -> void:
 			var _sword_resettween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(15,13), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_resettween.finished
 			
-			disable_sword_collider()
 			sword_cd = false
 
 
@@ -188,6 +196,17 @@ func _on_wj_timer_timeout() -> void:
 	#disable_left = false
 	#disable_right = false
 	wjtimer.stop()
+
+
+func _on_area_2d_area_entered(_area: Area2D) -> void:
+	#take_damage.emit(damage_amount)
+	pass
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	print(body)
+	if body.name.begins_with(\"Slime\"):
+		body._damaged(damage_amount)
 "
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
@@ -277,3 +296,5 @@ shape = SubResource("RectangleShape2D_g4v7s")
 libraries/ = SubResource("AnimationLibrary_0c3g1")
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
+[connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_body_entered"]

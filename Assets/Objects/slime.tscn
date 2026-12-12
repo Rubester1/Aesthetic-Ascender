@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://br4yoppc30nxn"]
 
+[ext_resource type="Script" uid="uid://orf2b7cmg1dt" path="res://Assets/Scripts/slimeAI.gd" id="1_01bws"]
 [ext_resource type="Texture2D" uid="uid://dc2hxs84kx5ou" path="res://Assets/Textures/Slime.png" id="1_7iv56"]
 
-[sub_resource type="Curve2D" id="Curve2D_7iv56"]
+[sub_resource type="Curve2D" id="Curve2D_01bws"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(39, 25)
@@ -44,26 +45,27 @@ _data = {
 &"RESET": SubResource("Animation_01bws")
 }
 
-[node name="Path2D" type="Path2D" unique_id=1646342851]
-curve = SubResource("Curve2D_7iv56")
+[node name="Path2D" type="Path2D" unique_id=1064192308]
+curve = SubResource("Curve2D_01bws")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=2066783693]
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=453559422]
 
-[node name="Slime" type="RigidBody2D" parent="PathFollow2D" unique_id=503923224]
+[node name="Slime" type="RigidBody2D" parent="PathFollow2D" unique_id=356242733]
 collision_layer = 2
 collision_mask = 2
+script = ExtResource("1_01bws")
 
-[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime" unique_id=1919264615]
+[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime" unique_id=2005978710]
 texture = ExtResource("1_7iv56")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime" unique_id=623866633]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime" unique_id=203408593]
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow2D/Slime" unique_id=599398731]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow2D/Slime" unique_id=328006064]
 libraries/ = SubResource("AnimationLibrary_enau7")
 
-[node name="BG" type="ColorRect" parent="PathFollow2D/Slime" unique_id=474648592]
+[node name="BG" type="ColorRect" parent="PathFollow2D/Slime" unique_id=1083958265]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -79,7 +81,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 1, 1, 0.49019608)
 
-[node name="HP" type="ColorRect" parent="PathFollow2D/Slime" unique_id=1481486753]
+[node name="HP" type="ColorRect" parent="PathFollow2D/Slime" unique_id=388717215]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -95,11 +97,14 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 0, 0, 0.49019608)
 
-[node name="Area2D" type="Area2D" parent="PathFollow2D/Slime" unique_id=274564054]
+[node name="Slime2" type="Area2D" parent="PathFollow2D/Slime" unique_id=1103233330]
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime/Area2D" unique_id=2041661542]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime/Slime2" unique_id=2008430593]
 visible = false
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="area_entered" from="PathFollow2D/Slime/Slime2" to="PathFollow2D/Slime" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="PathFollow2D/Slime/Slime2" to="PathFollow2D/Slime" method="_on_area_2d_area_exited"]
