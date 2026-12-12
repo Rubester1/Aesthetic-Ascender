@@ -23,6 +23,7 @@ var disable_right: bool = false
 
 var mouse_pos = get_global_mouse_position()
 var current_weapon: String = \"Sword\"
+var sword_main_cd: bool = false
 
 
 
@@ -30,13 +31,13 @@ var current_weapon: String = \"Sword\"
 @onready var SwordHandle = $\"Flippables/SwordHandle\"
 @onready var SwordHitbox = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
 
-var sword_maintween: Tween = create_tween()
-#.tween_property(SwordHandle, \"rotation\", 90, 0.15)
-var sword_specialtween: Tween = create_tween()
-var bow_maintween: Tween = create_tween()
-var bow_specialtween: Tween = create_tween()
-var bomb_maintween: Tween = create_tween()
-var bomb_specialtween: Tween = create_tween()
+#var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+#var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", 90, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+#var sword_specialtween: Tween = create_tween()
+#var bow_maintween: Tween = create_tween()
+#var bow_specialtween: Tween = create_tween()
+#var bomb_maintween: Tween = create_tween()
+#var bomb_specialtween: Tween = create_tween()
 
 
 
@@ -101,7 +102,7 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis(\"Left\", \"Right\")
-	print(direction)
+	#print(direction)
 	#if direction == -1 and disable_left == true:
 		#move_and_slide()
 		#return
@@ -129,8 +130,13 @@ func _process(_delta: float) -> void:
 	#Sword Logicccccc
 	if current_weapon == \"Sword\":
 		
-		if Input.is_action_just_pressed(\"MainAttack\"):
-			pass
+		if Input.is_action_just_pressed(\"MainAttack\") and not sword_main_cd:
+			sword_main_cd = true
+			var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", PI/2, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_maintween.finished
+			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT)#.set_trans(Tween.TRANS_EXPO)7
+			await sword_resettween.finished
+			sword_main_cd = false
 		elif Input.is_action_just_pressed(\"SpecialAttack\"):
 			pass
 
