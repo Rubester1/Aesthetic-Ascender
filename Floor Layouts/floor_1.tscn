@@ -7,7 +7,7 @@
 
 [node name="FrutigerAeroBackground" type="Sprite2D" parent="." unique_id=1296349835]
 position = Vector2(0, -165)
-scale = Vector2(-0.33, -0.33)
+scale = Vector2(0.33, 0.33)
 texture = ExtResource("1_1c00c")
 
 [node name="Floor1 Tiles" parent="." unique_id=1949492349 instance=ExtResource("1_hdumf")]

@@ -11,12 +11,14 @@
 [sub_resource type="Environment" id="Environment_fwxkx"]
 background_mode = 3
 glow_enabled = true
+glow_intensity = 0.4
 glow_bloom = 1.0
 
 [node name="Game" type="Node2D" unique_id=1426227972]
 script = ExtResource("1_jcm6v")
 
 [node name="Player" parent="." unique_id=1333536892 instance=ExtResource("2_1r4le")]
+position = Vector2(0, -46)
 scale = Vector2(0.75, 0.75)
 
 [node name="KeybindChanging" parent="." unique_id=450325654 instance=ExtResource("3_7raqb")]
