@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://l5hwyudny8em"]
+
+[ext_resource type="Script" uid="uid://cskforyirdkqc" path="res://Assets/Scripts/arrow.gd" id="1_25xo4"]
+[ext_resource type="Texture2D" uid="uid://tvj2ciucrpk8" path="res://Assets/Textures/pixil-layer-4.png" id="1_gvu88"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25xo4"]
+size = Vector2(7, 6)
+
+[node name="Arrow" type="RigidBody2D" unique_id=1330638608]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("1_25xo4")
+
+[node name="PixilLayer4" type="Sprite2D" parent="." unique_id=1493516367]
+texture = ExtResource("1_gvu88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=592083451]
+position = Vector2(8.5, 0)
+shape = SubResource("RectangleShape2D_25xo4")

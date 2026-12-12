@@ -11,7 +11,7 @@
 [sub_resource type="Environment" id="Environment_fwxkx"]
 background_mode = 3
 glow_enabled = true
-glow_intensity = 0.4
+glow_intensity = 0.7
 glow_bloom = 1.0
 
 [node name="Game" type="Node2D" unique_id=1426227972]
@@ -42,6 +42,32 @@ position = Vector2(200, -200)
 position = Vector2(-200, -80)
 
 [node name="Slime3" parent="." unique_id=320562018 instance=ExtResource("5_fwxkx")]
+position = Vector2(-200, -120)
+
+[node name="Slime5" parent="." unique_id=1766049985 instance=ExtResource("5_fwxkx")]
+position = Vector2(200, -80)
+curve = SubResource("Curve2D_8fl8f")
+
+[node name="Slime6" parent="." unique_id=830790051 instance=ExtResource("5_fwxkx")]
+position = Vector2(200, -200)
+
+[node name="Slime7" parent="." unique_id=1470049378 instance=ExtResource("5_fwxkx")]
+position = Vector2(-200, -80)
+
+[node name="Slime8" parent="." unique_id=16605373 instance=ExtResource("5_fwxkx")]
+position = Vector2(-200, -120)
+
+[node name="Slime9" parent="." unique_id=549433250 instance=ExtResource("5_fwxkx")]
+position = Vector2(200, -80)
+curve = SubResource("Curve2D_8fl8f")
+
+[node name="Slime10" parent="." unique_id=687691034 instance=ExtResource("5_fwxkx")]
+position = Vector2(200, -200)
+
+[node name="Slime11" parent="." unique_id=156290733 instance=ExtResource("5_fwxkx")]
+position = Vector2(-200, -80)
+
+[node name="Slime12" parent="." unique_id=977104449 instance=ExtResource("5_fwxkx")]
 position = Vector2(-200, -120)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=673359133]

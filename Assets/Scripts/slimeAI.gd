@@ -10,7 +10,7 @@ var health: int = 25
 # -1 = left
 # 1 = right
 
-
+var stunned: bool = false
 var being_damaged: bool = false
 
 func _ready() -> void:
