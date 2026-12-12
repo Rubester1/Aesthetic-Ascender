@@ -23,8 +23,7 @@ var disable_right: bool = false
 
 var mouse_pos = get_global_mouse_position()
 var current_weapon: String = \"Sword\"
-var sword_main_cd: bool = false
-
+var sword_cd: bool = false
 
 
 # Handling the weapons and their respective attack animations
@@ -130,15 +129,38 @@ func _process(_delta: float) -> void:
 	#Sword Logicccccc
 	if current_weapon == \"Sword\":
 		
-		if Input.is_action_just_pressed(\"MainAttack\") and not sword_main_cd:
-			sword_main_cd = true
+		if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
+			sword_cd = true
+			
+			#swing sword
 			var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", PI/2, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_maintween.finished
-			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT)#.set_trans(Tween.TRANS_EXPO)7
+			
+			#reset
+			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 			await sword_resettween.finished
-			sword_main_cd = false
-		elif Input.is_action_just_pressed(\"SpecialAttack\"):
-			pass
+			
+			sword_cd = false
+		elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
+			sword_cd = true
+			
+			#draw back sword
+			var _sword_specialtween = create_tween().tween_property(SwordHandle, \"rotation\", deg_to_rad(78), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var sword_specialtween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(-16,12), 0.30).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween2.finished
+			
+			#stab
+			var sword_specialtween3 = create_tween().tween_property(SwordHandle, \"position\", Vector2(13,12), 0.075).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween3.finished
+			var sword_specialtween4 = create_tween().tween_property(SwordHandle, \"position\", Vector2(0,12), 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween4.finished
+			
+			#reset
+			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var _sword_resettween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(15,13), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_resettween.finished
+			
+			sword_cd = false
 
 
 
@@ -220,7 +242,7 @@ position = Vector2(15, 13)
 
 [node name="Sword" type="Sprite2D" parent="Flippables/SwordHandle" unique_id=1183694634]
 position = Vector2(5, -23)
-rotation = 0.21927033
+rotation = 0.20943952
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("1_kwoj6")
 
