@@ -49,19 +49,21 @@ curve = SubResource("Curve2D_7iv56")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=2066783693]
 
-[node name="RigidBody2D" type="RigidBody2D" parent="PathFollow2D" unique_id=503923224]
+[node name="Slime" type="RigidBody2D" parent="PathFollow2D" unique_id=503923224]
+collision_layer = 2
+collision_mask = 2
 
-[node name="Slime" type="Sprite2D" parent="PathFollow2D/RigidBody2D" unique_id=1919264615]
+[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime" unique_id=1919264615]
 texture = ExtResource("1_7iv56")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/RigidBody2D" unique_id=623866633]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime" unique_id=623866633]
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow2D/RigidBody2D" unique_id=599398731]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow2D/Slime" unique_id=599398731]
 libraries/ = SubResource("AnimationLibrary_enau7")
 
-[node name="BG" type="ColorRect" parent="PathFollow2D/RigidBody2D" unique_id=474648592]
+[node name="BG" type="ColorRect" parent="PathFollow2D/Slime" unique_id=474648592]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -77,7 +79,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 1, 1, 0.49019608)
 
-[node name="HP" type="ColorRect" parent="PathFollow2D/RigidBody2D" unique_id=1481486753]
+[node name="HP" type="ColorRect" parent="PathFollow2D/Slime" unique_id=1481486753]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -92,3 +94,12 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 0, 0, 0.49019608)
+
+[node name="Area2D" type="Area2D" parent="PathFollow2D/Slime" unique_id=274564054]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime/Area2D" unique_id=2041661542]
+visible = false
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_g4v7s")

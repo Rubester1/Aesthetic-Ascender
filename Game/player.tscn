@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cvi07j2k371ar"]
 
+[ext_resource type="Texture2D" uid="uid://crlxp4e7blefk" path="res://Assets/Textures/Sword.png" id="1_kwoj6"]
+
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
 
@@ -13,17 +15,52 @@ var COYOTE_DURATION: float = 0.12
 var COYOTE_TIME: float = 0.0
 var TWIRL_CD: float = 2.0 # CD = Cooldown
 var STAMINA: int = 100
-var facing_direction: String = \"\"
+var moving_direction: String = \"\"
 # var calculate_velocity_x: bool = true
 var disable_left: bool = false
 var disable_right: bool = false
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
 
+var mouse_pos = get_global_mouse_position()
+var current_weapon: String = \"Sword\"
+var sword_cd: bool = false
+
+
+# Handling the weapons and their respective attack animations
+
+# SWORD
+@onready var SwordHandle: Node2D = $\"Flippables/SwordHandle\"
+@onready var SwordHitbox: Area2D = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
+
+#var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+#var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", 90, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+#var sword_specialtween: Tween = create_tween()
+
+func disable_sword_collider():
+	SwordHitbox.monitorable = false
+	SwordHitbox.monitoring = false
+
+func enable_sword_collider():
+	SwordHitbox.monitorable = true
+	SwordHitbox.monitoring = true
+
+# BOW
+#var bow_maintween: Tween = create_tween()
+#var bow_specialtween: Tween = create_tween()
+
+# BOMB
+#var bomb_maintween: Tween = create_tween()
+#var bomb_specialtween: Tween = create_tween()
+
+
+
 func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
+	disable_sword_collider()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
+	
 	if is_on_floor():
 		COYOTE_TIME = 0.12
 	
@@ -39,16 +76,16 @@ func _physics_process(delta: float) -> void:
 			
 			# Check which wall the player is facing
 			if Input.is_action_pressed(\"Left\"):
-				facing_direction = \"Left\"
+				moving_direction = \"Left\"
 			elif Input.is_action_pressed(\"Right\"):
-				facing_direction = \"Right\"
+				moving_direction = \"Right\"
 			
 			# When the player jumps, send them in the opposite direction horizontally
 			# Also give them a jump
 			if Input.is_action_just_pressed(\"Jump\"):
 				wjtimer.start()
 				#velocity.y = JUMP_VELOCITY + 100
-				match facing_direction:
+				match moving_direction:
 					\"Left\": 
 						velocity += Vector2(walljump_force, JUMP_VELOCITY)
 						#disable_left = true
@@ -79,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis(\"Left\", \"Right\")
-	print(direction)
+	#print(direction)
 	#if direction == -1 and disable_left == true:
 		#move_and_slide()
 		#return
@@ -94,10 +131,55 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-#func _process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
 	#if TWIRL_CD != 2.0:
 		#TWIRL_CD += 0.1
+	
+	# If the mouse is to the left of the player, look left by mirroring everything visual, and vice versa
+	mouse_pos = get_global_mouse_position()
+	if mouse_pos.x > position.x: $Flippables.scale.x = 1
+	elif mouse_pos.x < position.x: $Flippables.scale.x = -1
+	
+	#Sword Logicccccc
+	if current_weapon == \"Sword\":
+		
+		if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
+			sword_cd = true
+			enable_sword_collider()
+			
+			#swing sword
+			var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", PI/2, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_maintween.finished
+			
+			#reset
+			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_resettween.finished
+			
+			disable_sword_collider()
+			sword_cd = false
+		elif Input.is_action_just_pressed(\"SpecialAttack\") and not sword_cd:
+			sword_cd = true
+			enable_sword_collider()
+			
+			#draw back sword
+			var _sword_specialtween = create_tween().tween_property(SwordHandle, \"rotation\", deg_to_rad(78), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var sword_specialtween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(-16,12), 0.30).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween2.finished
+			
+			#stab
+			var sword_specialtween3 = create_tween().tween_property(SwordHandle, \"position\", Vector2(13,12), 0.075).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween3.finished
+			var sword_specialtween4 = create_tween().tween_property(SwordHandle, \"position\", Vector2(0,12), 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_specialtween4.finished
+			
+			#reset
+			var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var _sword_resettween2 = create_tween().tween_property(SwordHandle, \"position\", Vector2(15,13), 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await sword_resettween.finished
+			
+			disable_sword_collider()
+			sword_cd = false
 
 
 
@@ -108,24 +190,90 @@ func _on_wj_timer_timeout() -> void:
 	wjtimer.stop()
 "
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
-radius = 15.0
-height = 90.0
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 15.0
 height = 90.0
 
+[sub_resource type="SphereMesh" id="SphereMesh_gbyd2"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+radius = 15.0
+height = 90.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(8.504507, 32.912186)
+
+[sub_resource type="Animation" id="Animation_h4tjw"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_xhrf0"]
+resource_name = "Swing"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 2.5, -0.008333334, -0.26179942, 0, 0),
+"times": PackedFloat32Array(0, 0.26666668)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0c3g1"]
+_data = {
+&"RESET": SubResource("Animation_h4tjw"),
+&"Swing": SubResource("Animation_xhrf0")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 script = SubResource("GDScript_57qmd")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=426188722]
-mesh = SubResource("CapsuleMesh_g4v7s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502819135]
 shape = SubResource("CapsuleShape2D_yf5fn")
 
 [node name="WJTimer" type="Timer" parent="." unique_id=775025963]
 wait_time = 0.5
+
+[node name="Flippables" type="Node2D" parent="." unique_id=23844646]
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Flippables" unique_id=1516338343]
+position = Vector2(10, -26)
+scale = Vector2(16.018143, 16.000004)
+mesh = SubResource("SphereMesh_gbyd2")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Flippables" unique_id=426188722]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="SwordHandle" type="Node2D" parent="Flippables" unique_id=1559549646]
+position = Vector2(15, 13)
+
+[node name="Sword" type="Sprite2D" parent="Flippables/SwordHandle" unique_id=1183694634]
+position = Vector2(5, -23)
+rotation = 0.20943952
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("1_kwoj6")
+
+[node name="Area2D" type="Area2D" parent="Flippables/SwordHandle/Sword" unique_id=1484611568]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flippables/SwordHandle/Sword/Area2D" unique_id=636428347]
+position = Vector2(9.536743e-07, -6.456092)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Flippables/SwordHandle/Sword" unique_id=886985164]
+libraries/ = SubResource("AnimationLibrary_0c3g1")
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
