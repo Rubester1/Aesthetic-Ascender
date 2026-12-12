@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7e4ux0hwd7uy"
-path="res://.godot/imported/Sword Big.png-61562c14cebb86a542a7086b5ca7a019.ctex"
+path="res://.godot/imported/Sword Big.png-1fe851780f89173b230a33cb33260fed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Sword Big.png"
-dest_files=["res://.godot/imported/Sword Big.png-61562c14cebb86a542a7086b5ca7a019.ctex"]
+source_file="res://Assets/Textures/Unused/Sword Big.png"
+dest_files=["res://.godot/imported/Sword Big.png-1fe851780f89173b230a33cb33260fed.ctex"]
 
 [params]
 

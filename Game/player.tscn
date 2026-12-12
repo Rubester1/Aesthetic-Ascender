@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cvi07j2k371ar"]
 
 [ext_resource type="Texture2D" uid="uid://crlxp4e7blefk" path="res://Assets/Textures/Sword.png" id="1_kwoj6"]
+[ext_resource type="Texture2D" uid="uid://q7aoloxf0d4h" path="res://Assets/Image Sequences/BowString/pixil-layer-0.png" id="2_oyrjc"]
+[ext_resource type="Texture2D" uid="uid://cq0au3uyg23if" path="res://Assets/Image Sequences/BowString/pixil-layer-1.png" id="3_ltdye"]
+[ext_resource type="Texture2D" uid="uid://dpag3xwws77co" path="res://Assets/Image Sequences/BowString/pixil-layer-2.png" id="4_wxy0c"]
+[ext_resource type="Texture2D" uid="uid://uy14mq8ehdnv" path="res://Assets/Image Sequences/BowString/pixil-layer-3.png" id="5_oah4x"]
+[ext_resource type="Texture2D" uid="uid://tvj2ciucrpk8" path="res://Assets/Textures/pixil-layer-4.png" id="6_oyn4x"]
 
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
@@ -32,6 +37,10 @@ var damage_amount: float = 5.0
 
 # Handling the weapons and their respective attack animations
 
+var sword_unlocked: bool = true
+var bow_unlocked: bool = true
+
+
 # SWORD
 @onready var SwordHandle: Node2D = $\"Flippables/SwordHandle\"
 @onready var SwordHitbox: Area2D = SwordHandle.get_node(\"Sword\").get_node(\"Area2D\")
@@ -39,6 +48,9 @@ var damage_amount: float = 5.0
 #var sword_resettween = create_tween().tween_property(SwordHandle, \"rotation\", 0, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 #var sword_maintween = create_tween().tween_property(SwordHandle, \"rotation\", 90, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 #var sword_specialtween: Tween = create_tween()
+
+# BOW
+@onready var Bow: Node2D = $\"Flippables/Bow\"
 
 func disable_sword_collider():
 	SwordHitbox.monitorable = false
@@ -61,6 +73,8 @@ func enable_sword_collider():
 func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
 	disable_sword_collider()
+	top_level = true
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -140,6 +154,16 @@ func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
 	#if TWIRL_CD != 2.0:
 		#TWIRL_CD += 0.1
+	
+	# Handles weapon swapping
+	if Input.is_action_just_pressed(\"Equip Sword\"):
+		SwordHandle.visible = true
+		Bow.visible = false
+		current_weapon = \"Sword\"
+	elif Input.is_action_just_pressed(\"Equip Bow\"):
+		SwordHandle.visible = false
+		Bow.visible = true
+		current_weapon = \"Bow\"
 	
 	# If the mouse is to the left of the player, look left by mirroring everything visual, and vice versa
 	mouse_pos = get_global_mouse_position()
@@ -256,6 +280,29 @@ _data = {
 &"Swing": SubResource("Animation_xhrf0")
 }
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_55vsq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oyrjc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ltdye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wxy0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oah4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oyrjc")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 10.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 script = SubResource("GDScript_57qmd")
 
@@ -294,6 +341,25 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Flippables/SwordHandle/Sword" unique_id=886985164]
 libraries/ = SubResource("AnimationLibrary_0c3g1")
+
+[node name="Bow" type="Node2D" parent="Flippables" unique_id=673638081]
+visible = false
+position = Vector2(15, 0)
+rotation = 1.0298684
+scale = Vector2(1.25, 1.25)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Flippables/Bow" unique_id=725723143]
+position = Vector2(5.999998, 0.5999994)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_55vsq")
+animation = &"shoot"
+frame = 4
+frame_progress = 1.0
+
+[node name="PixilLayer4" type="Sprite2D" parent="Flippables/Bow" unique_id=754517106]
+position = Vector2(5.999998, 0.5999994)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("6_oyn4x")
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]

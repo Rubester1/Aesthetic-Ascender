@@ -2,48 +2,117 @@
 
 [ext_resource type="Script" uid="uid://orf2b7cmg1dt" path="res://Assets/Scripts/slimeAI.gd" id="1_01bws"]
 [ext_resource type="Texture2D" uid="uid://dc2hxs84kx5ou" path="res://Assets/Textures/Slime.png" id="1_7iv56"]
+[ext_resource type="Texture2D" uid="uid://dtmlvyikcr1t5" path="res://Assets/Image Sequences/Green Slime/0001.png" id="2_00jn2"]
+[ext_resource type="Texture2D" uid="uid://d3slgjag5hpu" path="res://Assets/Image Sequences/Green Slime/0002.png" id="3_o5r6b"]
+[ext_resource type="Texture2D" uid="uid://2dpf0u1dl7ub" path="res://Assets/Image Sequences/Green Slime/0003.png" id="4_cttto"]
+[ext_resource type="Texture2D" uid="uid://3c3lt4xokjwf" path="res://Assets/Image Sequences/Green Slime/0004.png" id="5_g6vg5"]
+[ext_resource type="Texture2D" uid="uid://crfo6m5kctaw1" path="res://Assets/Image Sequences/Green Slime/0005.png" id="6_68bc4"]
+[ext_resource type="Texture2D" uid="uid://ooejmynpu1je" path="res://Assets/Image Sequences/Green Slime/0006.png" id="7_3vxhk"]
+[ext_resource type="Texture2D" uid="uid://bu7y6tf5d13i4" path="res://Assets/Image Sequences/Green Slime/0007.png" id="8_rielu"]
+[ext_resource type="Texture2D" uid="uid://u2lpd6k0sexg" path="res://Assets/Image Sequences/Green Slime/0008.png" id="9_eoh7f"]
+[ext_resource type="Texture2D" uid="uid://dj0ysc55ajbsd" path="res://Assets/Image Sequences/Green Slime/0009.png" id="10_5nbwm"]
+[ext_resource type="Texture2D" uid="uid://cjk7iqmk6j6dg" path="res://Assets/Image Sequences/Green Slime/0010.png" id="11_ni7xc"]
+[ext_resource type="Texture2D" uid="uid://2ffym7igpj1t" path="res://Assets/Image Sequences/Green Slime/0011.png" id="12_ii88o"]
+[ext_resource type="Texture2D" uid="uid://b70d4wijcfssp" path="res://Assets/Image Sequences/Green Slime/0012.png" id="13_7kr56"]
+[ext_resource type="Texture2D" uid="uid://dy6332cq3li1y" path="res://Assets/Image Sequences/Green Slime/0013.png" id="14_a12g7"]
+[ext_resource type="Texture2D" uid="uid://ouelctj0g8nu" path="res://Assets/Image Sequences/Green Slime/0014.png" id="15_vd57i"]
+[ext_resource type="Texture2D" uid="uid://uau8epda42hf" path="res://Assets/Image Sequences/Green Slime/0015.png" id="16_0mbon"]
+[ext_resource type="Texture2D" uid="uid://cqpae6v2tgljh" path="res://Assets/Image Sequences/Green Slime/0016.png" id="17_q6tga"]
+[ext_resource type="Texture2D" uid="uid://btecx4qeol2bd" path="res://Assets/Image Sequences/Green Slime/0017.png" id="18_ixjbs"]
+[ext_resource type="Texture2D" uid="uid://c622wl2puomr7" path="res://Assets/Image Sequences/Green Slime/0018.png" id="19_qwihs"]
+[ext_resource type="Texture2D" uid="uid://80v1p7l8npxk" path="res://Assets/Image Sequences/Green Slime/0019.png" id="20_g5vc2"]
+[ext_resource type="Texture2D" uid="uid://bhpbt1j34x46e" path="res://Assets/Image Sequences/Green Slime/0020.png" id="21_583ko"]
+[ext_resource type="Texture2D" uid="uid://dgru2gyj163og" path="res://Assets/Image Sequences/Green Slime/0021.png" id="22_frlal"]
+[ext_resource type="Texture2D" uid="uid://dyqbki31vo8da" path="res://Assets/Image Sequences/Green Slime/0022.png" id="23_tqpyb"]
+[ext_resource type="Texture2D" uid="uid://c84aml81x7ciu" path="res://Assets/Image Sequences/Green Slime/0023.png" id="24_ingr1"]
+[ext_resource type="Texture2D" uid="uid://vy1t6rjtkjqa" path="res://Assets/Image Sequences/Green Slime/0024.png" id="25_3toui"]
+[ext_resource type="Texture2D" uid="uid://cyim3ne40d4ic" path="res://Assets/Textures/Slime Aggro Face.png" id="27_5ah1a"]
+[ext_resource type="Texture2D" uid="uid://6toolh77oxfk" path="res://Assets/Textures/Slime Attacked Face.png" id="28_ysqqr"]
 
 [sub_resource type="Curve2D" id="Curve2D_01bws"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(39, 25)
 
-[sub_resource type="Animation" id="Animation_7iv56"]
-resource_name = "BodySlam"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(30, -40), Vector2(60, -60)]
-}
-
-[sub_resource type="Animation" id="Animation_01bws"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_enau7"]
-_data = {
-&"BodySlam": SubResource("Animation_7iv56"),
-&"RESET": SubResource("Animation_01bws")
-}
+[sub_resource type="SpriteFrames" id="SpriteFrames_5iuxv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_00jn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_o5r6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cttto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g6vg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_68bc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3vxhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rielu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_eoh7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5nbwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ni7xc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ii88o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_7kr56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_a12g7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vd57i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0mbon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_q6tga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ixjbs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qwihs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_g5vc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_583ko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_frlal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_tqpyb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ingr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_3toui")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 24.0
+}]
 
 [node name="Path2D" type="Path2D" unique_id=1064192308]
 curve = SubResource("Curve2D_01bws")
@@ -55,15 +124,9 @@ collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_01bws")
 
-[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime" unique_id=2005978710]
-texture = ExtResource("1_7iv56")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime" unique_id=203408593]
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PathFollow2D/Slime" unique_id=328006064]
-libraries/ = SubResource("AnimationLibrary_enau7")
 
 [node name="BG" type="ColorRect" parent="PathFollow2D/Slime" unique_id=1083958265]
 anchors_preset = 8
@@ -105,6 +168,33 @@ collision_mask = 2
 visible = false
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprites" type="Node2D" parent="PathFollow2D/Slime" unique_id=673256480]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D/Slime/Sprites" unique_id=1669232463]
+position = Vector2(0, -10.999999)
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_5iuxv")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.06071402
+
+[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime/Sprites" unique_id=2005978710]
+visible = false
+texture = ExtResource("1_7iv56")
+
+[node name="Faces" type="Node2D" parent="PathFollow2D/Slime" unique_id=1025528732]
+position = Vector2(0, -9)
+scale = Vector2(0.05, 0.05)
+
+[node name="SlimeAggroFace" type="Sprite2D" parent="PathFollow2D/Slime/Faces" unique_id=175674831]
+position = Vector2(35, 211)
+texture = ExtResource("27_5ah1a")
+
+[node name="SlimeAttackedFace" type="Sprite2D" parent="PathFollow2D/Slime/Faces" unique_id=1581110861]
+visible = false
+position = Vector2(35, 211)
+texture = ExtResource("28_ysqqr")
 
 [connection signal="area_entered" from="PathFollow2D/Slime/Slime2" to="PathFollow2D/Slime" method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="PathFollow2D/Slime/Slime2" to="PathFollow2D/Slime" method="_on_area_2d_area_exited"]
