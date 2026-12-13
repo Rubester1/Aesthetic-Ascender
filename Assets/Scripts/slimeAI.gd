@@ -5,7 +5,7 @@ extends RigidBody2D
 @onready var aggro_face: Sprite2D = $"Faces/SlimeAggroFace"
 @onready var attacked_face: Sprite2D = $"Faces/SlimeAttackedFace"
 @onready var slime_visuals: Node2D = $Sprites
-@onready var player = get_tree().root.get_node("/root/Menus/Game/Player") #get_node("../../../Player") #get_parent().get_parent().get_parent().get_node("Player")
+@onready var player: Player = get_node("../../../Player")
 var health: int = 25
 @onready var HPBar: ColorRect = $HP
 @onready var player_dir = player.facing_direction
