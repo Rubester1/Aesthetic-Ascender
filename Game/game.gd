@@ -6,8 +6,6 @@ var floor3 = preload("res://Floor Layouts/floor_3.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var addedfloor = floor3.instantiate()
+	var addedfloor = floor1.instantiate()
 	add_child(addedfloor)
 	
-	$TestLevel.queue_free()
-	$TowerTileset.queue_free()

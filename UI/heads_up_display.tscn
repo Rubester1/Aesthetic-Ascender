@@ -35,18 +35,20 @@ script/source = "extends Control
 @export var min_angle_deg: float
 @export var switch_sec: float
 
-var tween_lock = false
+signal new_level(level: int)
+
+var current_level = 1
 
 ## Sets the level for the dial.
 func set_dial_level(level: int) -> void:
-	tween_lock = true
-	
-	var angle = lerp(min_angle_deg, max_angle_deg, (level-1)/10.0)
-	# $DialKnob.rotation_degrees = angle
-	var tween = get_tree().create_tween()
-	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property($DialKnob, \"rotation_degrees\", angle, switch_sec)
-	tween.tween_property(self, \"tween_lock\", false, switch_sec)
+	if current_level != level:
+		var angle = lerp(min_angle_deg, max_angle_deg, (level-1)/10.0)
+		# $DialKnob.rotation_degrees = angle
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.tween_property($DialKnob, \"rotation_degrees\", angle, switch_sec)
+		
+		new_level.emit(level)
 "
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rxjn2"]
@@ -197,3 +199,5 @@ offset_top = -6.9283924
 offset_right = 61.399536
 offset_bottom = 16.071608
 text = "10:00"
+
+[connection signal="new_level" from="Dial" to="." method="_on_dial_new_level"]
