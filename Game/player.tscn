@@ -185,6 +185,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrjc"]
 size = Vector2(35, 18)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xnv2n"]
+radius = 16.0
+height = 87.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 script = ExtResource("1_ltdye")
 
@@ -259,6 +263,45 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Groundslam Collision" unique_id=1634227474]
 position = Vector2(-0.5, 38)
 shape = SubResource("RectangleShape2D_oyrjc")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1044931256]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -4.0
+offset_right = 51.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -55)
+color = Color(1, 1, 1, 0.49019608)
+
+[node name="HP" type="ColorRect" parent="." unique_id=302608093]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -3.0
+offset_right = 50.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -55)
+color = Color(1, 0, 0, 0.49019608)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1408162207]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=324119593]
+shape = SubResource("CapsuleShape2D_xnv2n")
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]

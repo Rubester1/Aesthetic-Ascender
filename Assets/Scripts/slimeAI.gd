@@ -17,6 +17,9 @@ func _ready() -> void:
 	attacked_face.visible = false
 	top_level = true
 	$JumpTimer.wait_time = randf_range(1.0, 1.5)
+	
+	$AttackHitbox.monitorable = false
+	$AttackHitbox.monitoring = false
 
 func faces():
 	aggro_face.visible = false
@@ -41,14 +44,33 @@ func damaged(amount):
 	if health <= 0:
 		var deathtween = create_tween().tween_property(self, "modulate:a", 0.0, 0.25)
 		await deathtween.finished
-		$"../..".queue_free()
+		queue_free()
 
 func _process(_delta: float) -> void:
 	HPBar.size.x = health*2
 	player_dir = player.facing_direction
 
+func hitboxes():
+	#print("Hitboxes")
+	
+	$AttackHitbox.monitorable = true
+	$AttackHitbox.monitoring = true
+	
+	await get_tree().create_timer(0.5).timeout
+	print("timeout")
+	
+	$AttackHitbox.monitorable = false
+	$AttackHitbox.monitoring = false
+
 func _on_jump_timer_timeout() -> void:
+	hitboxes()
 	var dir = (player.global_position - global_position).normalized()
 	var force = jump_power * dir
 	apply_impulse(force)
 	$JumpTimer.wait_time = randf_range(1.0, 1.5)
+
+
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	print(body.name)
+	if body.name.begins_with("Player"):
+		body.damaged(5)

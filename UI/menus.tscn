@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by16kval1cals" path="res://Assets/Scripts/menus.gd" id="1_3le7d"]
 [ext_resource type="Texture2D" uid="uid://bk2orcfsoltnf" path="res://Assets/Image Sequences/TitleNewNewNew/0001.png" id="2_atmti"]
+[ext_resource type="Texture2D" uid="uid://bf7rwatqedlqx" path="res://Assets/Backgrounds/sky.jpg" id="2_rs6fu"]
 [ext_resource type="Texture2D" uid="uid://g2amtigbwc4s" path="res://Assets/Image Sequences/TitleNewNewNew/0002.png" id="3_54w45"]
 [ext_resource type="Texture2D" uid="uid://cp57b5s2ph1if" path="res://Assets/Image Sequences/TitleNewNewNew/0003.png" id="4_l1sbf"]
 [ext_resource type="Texture2D" uid="uid://cpb5u1txcyg1x" path="res://Assets/Image Sequences/TitleNewNewNew/0004.png" id="5_gli5q"]
@@ -145,6 +146,8 @@
 [ext_resource type="Texture2D" uid="uid://cf2h38y6dga8g" path="res://Assets/Image Sequences/CreditsNew/0046.png" id="143_bxaqg"]
 [ext_resource type="Texture2D" uid="uid://dsldlxjsqlb4n" path="res://Assets/Image Sequences/CreditsNew/0047.png" id="144_kwiyy"]
 [ext_resource type="Texture2D" uid="uid://bqng81eqngd5r" path="res://Assets/Image Sequences/CreditsNew/0048.png" id="145_6rihk"]
+[ext_resource type="Texture2D" uid="uid://ci400am2d1uh5" path="res://Assets/Textures/pill.png" id="173_0opwt"]
+[ext_resource type="Texture2D" uid="uid://ckey3kkkmkm4" path="res://Assets/Textures/tower.png" id="174_tv3a7"]
 [ext_resource type="Texture2D" uid="uid://txvrjkyrpixn" path="res://Assets/Textures/board.png" id="254_llf40"]
 [ext_resource type="Texture2D" uid="uid://dd1lc2vtyjlvh" path="res://Assets/Image Sequences/X Button/0001.png" id="255_sxcy7"]
 [ext_resource type="Texture2D" uid="uid://dpmihq5v6grn1" path="res://Assets/Image Sequences/X Button/0002.png" id="256_lwpef"]
@@ -480,6 +483,75 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("123_3qh4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_nv1vg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_xl3jn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_oeim5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_tfomj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_k0ehp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_gxf40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_yuf75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_8t6gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_yi5lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_ul5q8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_8f6ee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_86wra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_rtkls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_7lnbs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_uiaej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_mvyx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_gh6iu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_a8g6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_4fwg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_bxaqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_kwiyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_6rihk")
+}, {
+"duration": 1.0,
 "texture": ExtResource("98_jka54")
 }, {
 "duration": 1.0,
@@ -553,75 +625,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("122_sfgwp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("123_3qh4w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("124_nv1vg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("125_xl3jn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("126_oeim5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("127_tfomj")
-}, {
-"duration": 1.0,
-"texture": ExtResource("128_k0ehp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("129_gxf40")
-}, {
-"duration": 1.0,
-"texture": ExtResource("130_yuf75")
-}, {
-"duration": 1.0,
-"texture": ExtResource("131_8t6gw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("132_yi5lq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("133_ul5q8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("134_8f6ee")
-}, {
-"duration": 1.0,
-"texture": ExtResource("135_86wra")
-}, {
-"duration": 1.0,
-"texture": ExtResource("136_rtkls")
-}, {
-"duration": 1.0,
-"texture": ExtResource("137_7lnbs")
-}, {
-"duration": 1.0,
-"texture": ExtResource("138_uiaej")
-}, {
-"duration": 1.0,
-"texture": ExtResource("139_mvyx4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("140_gh6iu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("141_a8g6o")
-}, {
-"duration": 1.0,
-"texture": ExtResource("142_4fwg3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("143_bxaqg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("144_kwiyy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("145_6rihk")
 }],
 "loop": 1,
 "name": &"default",
@@ -717,10 +720,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3le7d")
 
+[node name="MusicPlayer" parent="." unique_id=547777160 instance=ExtResource("280_7i2j1")]
+
 [node name="Main Menu" type="Control" parent="." unique_id=1464620508]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Sky" type="Sprite2D" parent="Main Menu" unique_id=1523329591]
+position = Vector2(960, 540)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_rs6fu")
 
 [node name="Title" type="AnimatedSprite2D" parent="Main Menu" unique_id=1412863209]
 position = Vector2(481, 257)
@@ -758,6 +768,16 @@ offset_top = 750.0
 offset_right = 702.0
 offset_bottom = 975.0
 
+[node name="Pill" type="Sprite2D" parent="Main Menu" unique_id=1023591388]
+position = Vector2(1112, 540)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("173_0opwt")
+
+[node name="Tower" type="Sprite2D" parent="Main Menu" unique_id=1497921215]
+position = Vector2(1090, 437)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("174_tv3a7")
+
 [node name="Credits" type="Control" parent="." unique_id=1814793683]
 visible = false
 anchors_preset = 0
@@ -783,8 +803,6 @@ offset_left = 1391.0
 offset_top = 90.0
 offset_right = 1563.0
 offset_bottom = 256.0
-
-[node name="MusicPlayer" parent="." unique_id=547777160 instance=ExtResource("280_7i2j1")]
 
 [connection signal="pressed" from="Main Menu/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Main Menu/CreditsButton" to="." method="_on_credits_button_pressed"]

@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cvi07j2k371ar" path="res://Game/player.tscn" id="2_1r4le"]
 [ext_resource type="PackedScene" uid="uid://cpwg0rtt8eqgr" path="res://UI/keybind_changing.tscn" id="3_7raqb"]
 [ext_resource type="PackedScene" uid="uid://ck3kwxhxfqieg" path="res://UI/heads_up_display.tscn" id="4_jcm6v"]
-[ext_resource type="PackedScene" uid="uid://br4yoppc30nxn" path="res://Assets/Objects/slime.tscn" id="5_fwxkx"]
 
 [sub_resource type="Environment" id="Environment_fwxkx"]
 background_mode = 3
@@ -36,42 +35,6 @@ offset_bottom = 19.390158
 [node name="Camera2D" type="Camera2D" parent="." unique_id=683024283]
 position = Vector2(90, -114)
 zoom = Vector2(1.5, 1.5)
-
-[node name="Slime" parent="." unique_id=1646342851 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -80)
-
-[node name="Slime4" parent="." unique_id=1064192308 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -200)
-
-[node name="Slime2" parent="." unique_id=709044998 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -80)
-
-[node name="Slime3" parent="." unique_id=320562018 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -120)
-
-[node name="Slime5" parent="." unique_id=1766049985 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -80)
-
-[node name="Slime6" parent="." unique_id=830790051 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -200)
-
-[node name="Slime7" parent="." unique_id=1470049378 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -80)
-
-[node name="Slime8" parent="." unique_id=16605373 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -120)
-
-[node name="Slime9" parent="." unique_id=549433250 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -80)
-
-[node name="Slime10" parent="." unique_id=687691034 instance=ExtResource("5_fwxkx")]
-position = Vector2(200, -200)
-
-[node name="Slime11" parent="." unique_id=156290733 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -80)
-
-[node name="Slime12" parent="." unique_id=977104449 instance=ExtResource("5_fwxkx")]
-position = Vector2(-200, -120)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=673359133]
 environment = SubResource("Environment_fwxkx")
