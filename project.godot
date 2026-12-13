@@ -49,10 +49,6 @@ Dive={
 "deadzone": 0.2,
 "events": []
 }
-Groundslam={
-"deadzone": 0.2,
-"events": []
-}
 Slide={
 "deadzone": 0.2,
 "events": []
