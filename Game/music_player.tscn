@@ -25,9 +25,12 @@ enum Soundtracks {
 
 func change_track(track: Soundtracks) -> void:
 	stream = audio_streams[track]
+	play()
 
 func _ready() -> void:
 	change_track(Soundtracks.MAIN_MENU_1)
+	await finished
+	change_track(Soundtracks.MAIN_MENU_2)
 "
 
 [node name="MusicPlayer" type="AudioStreamPlayer" unique_id=547777160]
