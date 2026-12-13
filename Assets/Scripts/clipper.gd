@@ -6,6 +6,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
+	animation.play("RESET")
 	hitbox.monitoring = false
 	hitbox.monitorable = false
 	pass
@@ -23,7 +24,11 @@ func _on_player_summonclipper() -> void:
 
 
 func _on_player_attackclipper() -> void:
-	player.damage_amount = 12
-	animation.play("rush")
 	hitbox.monitoring = true
 	hitbox.monitorable = true
+	player.damage_amount = 12
+	animation.play("rush")
+	await animation.animation_finished
+	print("hitboxdisabled")
+	hitbox.monitoring = false
+	hitbox.monitorable = false

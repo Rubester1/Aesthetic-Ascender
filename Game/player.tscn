@@ -116,6 +116,9 @@ func _ready() -> void: #test for cursor cycling
 	top_level = true
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"Dash\"):
+		pass
+
 	if Input.is_action_just_pressed(\"Summon Clipper\") and clippersummoned == false:
 		pass
 	if Input.is_action_just_released(\"Summon Clipper\"):
@@ -507,13 +510,14 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.0005, 0, 0.0005, 0),
+"points": PackedFloat32Array(22.222233, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_wxy0c"]
 resource_name = "rush"
-length = 3.2
+length = 7.000000432482164
+step = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -521,9 +525,9 @@ tracks/0/path = NodePath("TextureRect:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1),
-"points": PackedFloat32Array(-55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, 24, -0.030722221, -4.0000005, 0, 0, -55, 0, 0, 0, 0),
-"times": PackedFloat32Array(0.001, 0.06666667, 0.28, 0.34566668, 0.51, 0.57566667, 0.65, 0.71566665, 0.87, 0.9356667, 1.09, 1.1556667, 1.21, 1.2756667, 1.38, 1.4456667, 1.6, 1.6656667, 1.84, 1.9056667, 1.97, 2.0356667, 2.17, 2.2356668, 2.34, 2.4056666, 2.49, 2.5556667, 2.75, 2.8156667, 3, 3.2)
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0, 49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0, 49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0, 49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0, 49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0, 49.30558, -0.25, 0, 0.25, 0, 68.05559, -0.016666668, -3.1250014, 0, 0, 87.50004, -0.035000004, -3.2407422, 0, 0, 63.888916, -0.025000002, 3.935187, 0, 0, 43.055573, -0.02166666, 3.472224, 0, 0, 20.833344, -0.030000001, 3.7037048, 0, 0, 8.333339, -0.031666666, 2.083334, 0, 0),
+"times": PackedFloat32Array(0, 0.1, 0.31, 0.46, 0.59, 0.77, 0.96, 1.16, 1.26, 1.47, 1.62, 1.75, 1.93, 2.12, 2.26, 2.36, 2.57, 2.72, 2.85, 3.03, 3.22, 3.42, 3.52, 3.73, 3.88, 4.01, 4.19, 4.38, 4.51, 4.61, 4.82, 4.9700003, 5.1000004, 5.28, 5.4700003, 5.65, 5.75, 5.96, 6.11, 6.2400002, 6.42, 6.61)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oah4x"]
@@ -533,7 +537,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wxy0c"]
-size = Vector2(109, 57)
+size = Vector2(109, 46.78572)
 
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 collision_layer = 9
@@ -654,25 +658,29 @@ theme_override_font_sizes/normal_font_size = 20
 fit_content = true
 
 [node name="Clipper" type="Node2D" parent="." unique_id=50357772]
+position = Vector2(-90, -70)
 scale = Vector2(1.4399993, 1.4000001)
 script = ExtResource("7_wxy0c")
 
 [node name="TextureRect" type="TextureRect" parent="Clipper" unique_id=730045076]
-offset_top = -53.0
-offset_right = 68.0
-offset_bottom = 22.0
+offset_left = 22.222233
+offset_top = -1.4285712
+offset_right = 90.22275
+offset_bottom = 66.57143
 texture = ExtResource("7_ltdye")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Clipper/TextureRect" unique_id=1418509827]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_oah4x")
+speed_scale = 4.0
 
 [node name="Area2D" type="Area2D" parent="Clipper" unique_id=151390307]
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Clipper/Area2D" unique_id=1048568688]
-position = Vector2(16, -16)
+position = Vector2(83.33337, 34.10713)
+scale = Vector2(0.9999999, 0.9999995)
 shape = SubResource("RectangleShape2D_wxy0c")
 
 [connection signal="attackclipper" from="." to="Clipper" method="_on_player_attackclipper"]
