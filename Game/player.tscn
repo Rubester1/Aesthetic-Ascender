@@ -1,22 +1,126 @@
 [gd_scene format=3 uid="uid://cvi07j2k371ar"]
 
+[ext_resource type="Texture2D" uid="uid://7xqs2nlkgv1c" path="res://Assets/Image Sequences/Player/0001.png" id="1_47pij"]
 [ext_resource type="Texture2D" uid="uid://crlxp4e7blefk" path="res://Assets/Textures/Sword.png" id="1_kwoj6"]
 [ext_resource type="Script" uid="uid://bydkh4np3ylpn" path="res://Game/player.gd" id="1_ltdye"]
 [ext_resource type="Texture2D" uid="uid://q7aoloxf0d4h" path="res://Assets/Image Sequences/BowString/pixil-layer-0.png" id="2_oyrjc"]
+[ext_resource type="Texture2D" uid="uid://fgkn73vxoaje" path="res://Assets/Image Sequences/Player/0002.png" id="2_vwljm"]
+[ext_resource type="Texture2D" uid="uid://wo4ud1fkg5ne" path="res://Assets/Image Sequences/Player/0003.png" id="3_dc5xv"]
 [ext_resource type="Texture2D" uid="uid://cq0au3uyg23if" path="res://Assets/Image Sequences/BowString/pixil-layer-1.png" id="3_ltdye"]
+[ext_resource type="Texture2D" uid="uid://b06k5ntqiyrlj" path="res://Assets/Image Sequences/Player/0004.png" id="4_n07e0"]
 [ext_resource type="Texture2D" uid="uid://dpag3xwws77co" path="res://Assets/Image Sequences/BowString/pixil-layer-2.png" id="4_wxy0c"]
 [ext_resource type="Texture2D" uid="uid://uy14mq8ehdnv" path="res://Assets/Image Sequences/BowString/pixil-layer-3.png" id="5_oah4x"]
+[ext_resource type="Texture2D" uid="uid://d73gyywn4l1b" path="res://Assets/Image Sequences/Player/0005.png" id="5_p77c3"]
+[ext_resource type="Texture2D" uid="uid://c1cg50yly47eq" path="res://Assets/Image Sequences/Player/0006.png" id="6_k6jfk"]
 [ext_resource type="Texture2D" uid="uid://ccb74lg2l8vqe" path="res://Assets/Textures/pixil-layer-5.png" id="6_oyrjc"]
+[ext_resource type="Texture2D" uid="uid://bmdp6kmmomxpr" path="res://Assets/Image Sequences/Player/0007.png" id="7_v7jmu"]
+[ext_resource type="Texture2D" uid="uid://bdu6onqiu6e58" path="res://Assets/Image Sequences/Player/0008.png" id="8_afkmq"]
+[ext_resource type="Texture2D" uid="uid://c5upreri75of7" path="res://Assets/Image Sequences/Player/0009.png" id="9_73f8u"]
+[ext_resource type="Texture2D" uid="uid://cpfqys88khgoy" path="res://Assets/Image Sequences/Player/0010.png" id="10_uyi2x"]
+[ext_resource type="Texture2D" uid="uid://depd10mk8cauu" path="res://Assets/Image Sequences/Player/0011.png" id="11_nhnnj"]
+[ext_resource type="Texture2D" uid="uid://h2k4shj0rr6n" path="res://Assets/Image Sequences/Player/0012.png" id="12_0svh5"]
+[ext_resource type="Texture2D" uid="uid://coo8qccpqhb05" path="res://Assets/Image Sequences/Player/0013.png" id="13_4ylkk"]
+[ext_resource type="Texture2D" uid="uid://bkspjpc070uwf" path="res://Assets/Image Sequences/Player/0014.png" id="14_hq7lo"]
+[ext_resource type="Texture2D" uid="uid://csjsri6bmp145" path="res://Assets/Image Sequences/Player/0015.png" id="15_5mv87"]
+[ext_resource type="Texture2D" uid="uid://dqwvqy85e6fbc" path="res://Assets/Image Sequences/Player/0016.png" id="16_i6hhn"]
+[ext_resource type="Texture2D" uid="uid://dm4sex833hrbi" path="res://Assets/Image Sequences/Player/0017.png" id="17_ks0ln"]
+[ext_resource type="Texture2D" uid="uid://d2ouy8gi0unh6" path="res://Assets/Image Sequences/Player/0018.png" id="18_p4sok"]
+[ext_resource type="Texture2D" uid="uid://dqrrxhanwy1dx" path="res://Assets/Image Sequences/Player/0019.png" id="19_6cyop"]
+[ext_resource type="Texture2D" uid="uid://bsylc6r80l8e4" path="res://Assets/Image Sequences/Player/0020.png" id="20_7lvjl"]
+[ext_resource type="Texture2D" uid="uid://b41p5j3vrpg6c" path="res://Assets/Image Sequences/Player/0021.png" id="21_01row"]
+[ext_resource type="Texture2D" uid="uid://dfppoy7wc8y2f" path="res://Assets/Image Sequences/Player/0022.png" id="22_rremq"]
+[ext_resource type="Texture2D" uid="uid://hpanufxywelo" path="res://Assets/Image Sequences/Player/0023.png" id="23_lm447"]
+[ext_resource type="Texture2D" uid="uid://c2rwokx7q2h04" path="res://Assets/Image Sequences/Player/0024.png" id="24_u0g7i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 15.0
-height = 90.0
+height = 85.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_gbyd2"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 radius = 15.0
 height = 90.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mkt35"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_47pij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vwljm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dc5xv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n07e0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p77c3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k6jfk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v7jmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_afkmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_73f8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_uyi2x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nhnnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0svh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4ylkk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_hq7lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5mv87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_i6hhn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ks0ln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_p4sok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_6cyop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_7lvjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_01row")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rremq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_lm447")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_u0g7i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(8.504507, 32.912186)
@@ -93,12 +197,21 @@ wait_time = 0.5
 [node name="Flippables" type="Node2D" parent="." unique_id=23844646]
 
 [node name="MeshInstance2D2" type="MeshInstance2D" parent="Flippables" unique_id=1516338343]
+visible = false
 position = Vector2(10, -26)
 scale = Vector2(16.018143, 16.000004)
 mesh = SubResource("SphereMesh_gbyd2")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Flippables" unique_id=426188722]
+visible = false
 mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Flippables" unique_id=1470897465]
+position = Vector2(0.4, -7)
+scale = Vector2(0.125, 0.125)
+sprite_frames = SubResource("SpriteFrames_mkt35")
+autoplay = "default"
+frame_progress = 0.37971902
 
 [node name="SwordHandle" type="Node2D" parent="Flippables" unique_id=1559549646]
 position = Vector2(15, 13)
