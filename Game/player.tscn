@@ -11,7 +11,7 @@
 script/source = "extends CharacterBody2D
 
 #signal take_damage(amount: float)
-
+signal touchingfloor
 @export var walljump_force: int = 100
 
 @export var SPEED = 450.0
@@ -64,9 +64,23 @@ var arrow: PackedScene = preload(\"res://Assets/Objects/arrow.tscn\")
 #var bomb_maintween: Tween = create_tween()
 #var bomb_specialtween: Tween = create_tween()
 
+# GROUNDSLAM
+@onready var GroundslamHitbox: Area2D = get_node(\"Groundslam Collision\")
+
+func disable_gs_collider():
+	GroundslamHitbox.monitorable = false
+	GroundslamHitbox.monitoring = false
+
+func enable_gs_collider():
+	GroundslamHitbox.monitorable = true
+	GroundslamHitbox.monitoring = true
+
+
+
 func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
 	disable_sword_collider()
+	disable_gs_collider()
 	top_level = true
 
 
@@ -75,12 +89,17 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor():
 		COYOTE_TIME = 0.12
+		touchingfloor.emit()
 	
 	elif not is_on_floor():
 		# GROUNDSLAM CODE (working)
-		if Input.is_action_just_pressed(\"Groundslam\"):
+		if Input.is_action_just_pressed(\"Groundslam\") and COYOTE_TIME < 0.12:
+			damage_amount = 15.0
+			enable_gs_collider()
 			velocity.y = 2000
-		
+			await touchingfloor
+			disable_gs_collider()
+
 		# WALLJUMP CODE
 		if is_on_wall_only() and velocity.y > 0 and (Input.is_action_pressed(\"Left\") or Input.is_action_pressed(\"Right\")):
 			velocity.y = 100
@@ -260,6 +279,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	print(body)
 	if body.name.begins_with(\"Slime\"):
 		body._damaged(damage_amount)
+
+
+func _on_groundslam_collision_body_entered(body: Node2D) -> void:
+	if body.name.begins_with(\"Slime\"):
+		body._damaged(damage_amount)
 "
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
@@ -332,6 +356,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrjc"]
+size = Vector2(35, 18)
+
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 script = SubResource("GDScript_57qmd")
 
@@ -390,6 +417,15 @@ position = Vector2(5.999998, 0.5999994)
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("6_oyrjc")
 
+[node name="Groundslam Collision" type="Area2D" parent="." unique_id=392607168]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Groundslam Collision" unique_id=1634227474]
+position = Vector2(-0.5, 38)
+shape = SubResource("RectangleShape2D_oyrjc")
+
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Groundslam Collision" to="." method="_on_groundslam_collision_body_entered"]
