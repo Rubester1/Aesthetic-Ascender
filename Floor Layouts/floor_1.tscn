@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://ciausmmckn74i" path="res://Assets/Objects/tower_tileset.tscn" id="1_hdumf"]
 [ext_resource type="PackedScene" uid="uid://brnvwjx1mnfjb" path="res://Assets/Objects/door.tscn" id="3_vlws6"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_vlws6"]
+
 [node name="Floor1" type="Node2D" unique_id=1209304142]
 
 [node name="FrutigerAeroBackground" type="Sprite2D" parent="." unique_id=1296349835]
@@ -16,3 +18,7 @@ tile_map_data = PackedByteArray("AADs/wMAAQABAAAAAADt/wMAAQABAAAAAADu/wMAAQABAAA
 
 [node name="Door" parent="." unique_id=242171149 instance=ExtResource("3_vlws6")]
 position = Vector2(-2, -299)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1761236676]
+position = Vector2(-475, -182)
+mesh = SubResource("BoxMesh_vlws6")

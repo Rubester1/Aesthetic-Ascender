@@ -25,6 +25,7 @@ enum Soundtracks {
 
 func change_track(track: Soundtracks) -> void:
 	stream = audio_streams[track]
+	volume_db = 0.0
 	play()
 
 func _ready() -> void:
