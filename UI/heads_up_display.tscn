@@ -186,7 +186,7 @@ scale = Vector2(4.33, 4.33)
 script = SubResource("GDScript_k35mi")
 
 [node name="LevelTimer" type="Timer" parent="Hourglass" unique_id=581209599]
-wait_time = 180.0
+wait_time = 90.0
 autostart = true
 
 [node name="HourglassSprite" type="Sprite2D" parent="Hourglass" unique_id=1833569594]

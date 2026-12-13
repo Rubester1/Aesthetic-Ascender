@@ -164,6 +164,10 @@ Interact={
 "script": null
 )]
 }
+Groundslam={
+"deadzone": 0.2,
+"events": []
+}
 
 [physics]
 

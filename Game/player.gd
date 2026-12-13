@@ -2,6 +2,12 @@ extends CharacterBody2D
 
 class_name Player
 
+var health: float = 50
+@onready var HPBar: ColorRect = $HP
+
+var current_health: float = 50
+var previous_current_health: float = 50
+
 #signal take_damage(amount: float)
 signal touchingfloor
 @export var walljump_force: int = 100
@@ -155,10 +161,25 @@ func _physics_process(delta: float) -> void:
 
 var facing_direction: int = 1
 
+func damaged(amount):
+	#if being_damaged == true:
+	# print(amount)
+	health-=amount
+	var _tween = create_tween().tween_property($Flippables, "modulate", Color(0.8,0,0), 0)
+	var _tween2 = create_tween().tween_property($Flippables, "modulate", Color(1,1,1), 0.25)
+	
+	#velocity = Vector2(amount*direction*20, -100)
+	
+	if health <= 0:
+		print("died")
+
 func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
 	#if TWIRL_CD != 2.0:
 		#TWIRL_CD += 0.1
+	
+	# Handles updating health bar
+	HPBar.size.x = health*2
 	
 	# Handles weapon swapping
 	if Input.is_action_just_pressed("Equip Sword"):
@@ -276,4 +297,3 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_groundslam_collision_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		body.damaged(damage_amount)
-  

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brnvwjx1mnfjb"]
 
-[ext_resource type="Script" uid="uid://b1vhooimgkfva" path="res://Assets/Objects/door.gd" id="1_weu4c"]
+[ext_resource type="Script" uid="uid://b1vhooimgkfva" path="res://Assets/Scripts/door.gd" id="1_weu4c"]
 [ext_resource type="Texture2D" uid="uid://bd48y6i2ag10i" path="res://Assets/Textures/PlaceholderDoor.png" id="1_wiqrt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_weu4c"]
