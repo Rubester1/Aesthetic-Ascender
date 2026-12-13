@@ -124,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		# GROUNDSLAM CODE (working)
 		if Input.is_action_just_pressed(\"Groundslam\"):
 			if GROUNDSLAM_CD == 0.0:
-				damage_amount = 15.0
+				damage_amount = 8.0 * (1 + (velocity.y / 420))
 				enable_gs_collider()
 				velocity.y = 2000
 				await touchingfloor
@@ -592,6 +592,8 @@ offset_left = -168.0
 offset_top = -100.0
 offset_right = 199.0
 offset_bottom = -16.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.7254902, 0.7254902, 0.7254902, 0.8666667)
 theme_override_font_sizes/normal_font_size = 20
 fit_content = true
 
