@@ -31,12 +31,17 @@
 [ext_resource type="Texture2D" uid="uid://dfppoy7wc8y2f" path="res://Assets/Image Sequences/Player/0022.png" id="22_rremq"]
 [ext_resource type="Texture2D" uid="uid://hpanufxywelo" path="res://Assets/Image Sequences/Player/0023.png" id="23_lm447"]
 [ext_resource type="Texture2D" uid="uid://c2rwokx7q2h04" path="res://Assets/Image Sequences/Player/0024.png" id="24_u0g7i"]
+[ext_resource type="Texture2D" uid="uid://jwinxywahmtj" path="res://Assets/Textures/Sprite-0001.png" id="7_ltdye"]
+[ext_resource type="Script" uid="uid://b8dra2m7u5a14" path="res://Assets/Scripts/clipper.gd" id="7_wxy0c"]
 
 [sub_resource type="GDScript" id="GDScript_57qmd"]
 script/source = "extends CharacterBody2D
 
 #signal take_damage(amount: float)
 signal touchingfloor
+signal summonclipper
+signal attackclipper
+@onready var clipper = $Clipper
 @export var walljump_force: int = 100
 
 @export var SPEED = 450.0
@@ -61,9 +66,10 @@ var current_weapon: String = \"Sword\"
 var sword_cd: bool = false
 var bow_cd: bool = false
 var damage_amount: float = 5.0
-var airtime: float
+var clippersummoned : bool = false
 var sword_unlocked: bool = true
 var bow_unlocked: bool = true
+
 
 # SWORD
 @onready var SwordHandle: Node2D = $\"Flippables/SwordHandle\"
@@ -110,6 +116,15 @@ func _ready() -> void: #test for cursor cycling
 	top_level = true
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"Summon Clipper\") and clippersummoned == false:
+		pass
+	if Input.is_action_just_released(\"Summon Clipper\"):
+		summonclipper.emit()
+	if clippersummoned == true:
+		if Input.is_action_just_pressed(\"Summon Clipper\") :
+			print(\"pressed\")
+			attackclipper.emit()
+			clipper.hide()
 	
 	if GROUNDSLAM_CD == 0.0 and cooldowntext.text == \"groundslam on cooldown...\":
 			cooldowntext.text = \"\"
@@ -229,7 +244,10 @@ func _process(_delta: float) -> void:
 		# Remember to do 3 things: Start the CD, enable the collider, and set the damage amount
 		if Input.is_action_just_pressed(\"MainAttack\") and not sword_cd:
 			sword_cd = true
-			damage_amount = 5.0
+			if clippersummoned == false :
+				damage_amount = 5.0
+			elif clippersummoned == true :
+				damage_amount = 7.0
 			enable_sword_collider()
 			
 			#swing sword
@@ -479,6 +497,44 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrjc"]
 size = Vector2(35, 18)
 
+[sub_resource type="Animation" id="Animation_oah4x"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_wxy0c"]
+resource_name = "rush"
+length = 3.2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1),
+"points": PackedFloat32Array(-55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, -55, 0, 0, 0, 0, 0, -0.0005, 0, 0.0005, 0, 24, -0.030722221, -4.0000005, 0, 0, -55, 0, 0, 0, 0),
+"times": PackedFloat32Array(0.001, 0.06666667, 0.28, 0.34566668, 0.51, 0.57566667, 0.65, 0.71566665, 0.87, 0.9356667, 1.09, 1.1556667, 1.21, 1.2756667, 1.38, 1.4456667, 1.6, 1.6656667, 1.84, 1.9056667, 1.97, 2.0356667, 2.17, 2.2356668, 2.34, 2.4056666, 2.49, 2.5556667, 2.75, 2.8156667, 3, 3.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oah4x"]
+_data = {
+&"RESET": SubResource("Animation_oah4x"),
+&"rush": SubResource("Animation_wxy0c")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxy0c"]
+size = Vector2(109, 57)
+
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 collision_layer = 9
 collision_mask = 9
@@ -597,7 +653,33 @@ theme_override_colors/font_shadow_color = Color(0.7254902, 0.7254902, 0.7254902,
 theme_override_font_sizes/normal_font_size = 20
 fit_content = true
 
+[node name="Clipper" type="Node2D" parent="." unique_id=50357772]
+scale = Vector2(1.4399993, 1.4000001)
+script = ExtResource("7_wxy0c")
+
+[node name="TextureRect" type="TextureRect" parent="Clipper" unique_id=730045076]
+offset_top = -53.0
+offset_right = 68.0
+offset_bottom = 22.0
+texture = ExtResource("7_ltdye")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Clipper/TextureRect" unique_id=1418509827]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_oah4x")
+
+[node name="Area2D" type="Area2D" parent="Clipper" unique_id=151390307]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clipper/Area2D" unique_id=1048568688]
+position = Vector2(16, -16)
+shape = SubResource("RectangleShape2D_wxy0c")
+
+[connection signal="attackclipper" from="." to="Clipper" method="_on_player_attackclipper"]
+[connection signal="summonclipper" from="." to="Clipper" method="_on_player_summonclipper"]
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Groundslam Collision" to="." method="_on_groundslam_collision_body_entered"]
+[connection signal="animation_finished" from="Clipper/TextureRect/AnimationPlayer" to="Clipper" method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="Clipper/Area2D" to="." method="_on_area_2d_body_entered"]
