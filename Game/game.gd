@@ -11,6 +11,14 @@ var addedfloor = null
 
 @onready var music_player = get_node("../MusicPlayer")
 
+# Enemies
+var slime: PackedScene = preload("res://Assets/Objects/slime.tscn")
+
+func summon_enemy(type, x, y):
+	var this_enemy = type.instantiate()
+	add_child(this_enemy)
+	this_enemy.global_position = Vector2(x, y)
+
 func summon_floor(floor_name):
 	if addedfloor:
 		addedfloor.queue_free()
