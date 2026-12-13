@@ -189,8 +189,8 @@ func _physics_process(delta: float) -> void:
 		
 		## TWIRL CODE (missing its cooldown timer)
 		#if Input.is_action_just_pressed(\"Twirl\") and TWIRL_CD == 0.0:
-			## Temporarily reduce velocity, like in the Mario games!
-			#velocity.y -= 0.9 * velocity.y
+		#	# Temporarily reduce velocity, like in the Mario games!
+		#	velocity.y -= 0.9 * velocity.y
 	
 	# Handle jump.
 	if Input.is_action_just_pressed(\"Jump\") and COYOTE_TIME > 0:
@@ -540,7 +540,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wxy0c"]
-size = Vector2(109, 46.78572)
+size = Vector2(109, 59.285744)
 
 [node name="Player" type="CharacterBody2D" unique_id=1333536892]
 collision_layer = 9
@@ -682,8 +682,8 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Clipper/Area2D" unique_id=1048568688]
-position = Vector2(83.33337, 34.10713)
-scale = Vector2(0.9999999, 0.9999995)
+position = Vector2(83.33335, 40.35713)
+scale = Vector2(0.9999999, 0.9999994)
 shape = SubResource("RectangleShape2D_wxy0c")
 
 [connection signal="attackclipper" from="." to="Clipper" method="_on_player_attackclipper"]

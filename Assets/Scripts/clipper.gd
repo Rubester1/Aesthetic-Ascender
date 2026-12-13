@@ -31,3 +31,5 @@ func _on_player_attackclipper() -> void:
 	await animation.animation_finished
 	hitbox.monitoring = false
 	hitbox.monitorable = false
+	hide()
+	player.clippersummoned = false
