@@ -29,6 +29,5 @@ func _on_player_attackclipper() -> void:
 	player.damage_amount = 12
 	animation.play("rush")
 	await animation.animation_finished
-	print("hitboxdisabled")
 	hitbox.monitoring = false
 	hitbox.monitorable = false
