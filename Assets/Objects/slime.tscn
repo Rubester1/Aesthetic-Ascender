@@ -29,8 +29,6 @@
 [ext_resource type="Texture2D" uid="uid://cyim3ne40d4ic" path="res://Assets/Textures/Slime Aggro Face.png" id="27_5ah1a"]
 [ext_resource type="Texture2D" uid="uid://6toolh77oxfk" path="res://Assets/Textures/Slime Attacked Face.png" id="28_ysqqr"]
 
-[sub_resource type="Curve2D" id="Curve2D_01bws"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(39, 25)
 
@@ -114,21 +112,16 @@ animations = [{
 "speed": 24.0
 }]
 
-[node name="Path2D" type="Path2D" unique_id=1064192308]
-curve = SubResource("Curve2D_01bws")
-
-[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=453559422]
-
-[node name="Slime" type="RigidBody2D" parent="PathFollow2D" unique_id=356242733]
+[node name="RigidBody2D" type="RigidBody2D" unique_id=458667905 groups=["Enemy"]]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_01bws")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime" unique_id=203408593]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684165878]
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="BG" type="ColorRect" parent="PathFollow2D/Slime" unique_id=1083958265]
+[node name="BG" type="ColorRect" parent="." unique_id=855785315]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -144,7 +137,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 1, 1, 0.49019608)
 
-[node name="HP" type="ColorRect" parent="PathFollow2D/Slime" unique_id=388717215]
+[node name="HP" type="ColorRect" parent="." unique_id=1756637659]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -160,18 +153,18 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -20)
 color = Color(1, 0, 0, 0.49019608)
 
-[node name="Slime2" type="Area2D" parent="PathFollow2D/Slime" unique_id=1103233330]
+[node name="Slime2" type="Area2D" parent="." unique_id=1715135212]
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/Slime/Slime2" unique_id=2008430593]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slime2" unique_id=2076731091]
 visible = false
 position = Vector2(0.5, 2.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Sprites" type="Node2D" parent="PathFollow2D/Slime" unique_id=673256480]
+[node name="Sprites" type="Node2D" parent="." unique_id=1175713772]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D/Slime/Sprites" unique_id=1669232463]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprites" unique_id=2031754188]
 position = Vector2(0, -10.999999)
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_5iuxv")
@@ -179,25 +172,23 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.06071402
 
-[node name="Slime" type="Sprite2D" parent="PathFollow2D/Slime/Sprites" unique_id=2005978710]
+[node name="Slime" type="Sprite2D" parent="Sprites" unique_id=1026593186]
 visible = false
 texture = ExtResource("1_7iv56")
 
-[node name="Faces" type="Node2D" parent="PathFollow2D/Slime" unique_id=1025528732]
+[node name="Faces" type="Node2D" parent="." unique_id=888178751]
 position = Vector2(0, -9)
 scale = Vector2(0.05, 0.05)
 
-[node name="SlimeAggroFace" type="Sprite2D" parent="PathFollow2D/Slime/Faces" unique_id=175674831]
+[node name="SlimeAggroFace" type="Sprite2D" parent="Faces" unique_id=311465426]
 position = Vector2(35, 211)
 texture = ExtResource("27_5ah1a")
 
-[node name="SlimeAttackedFace" type="Sprite2D" parent="PathFollow2D/Slime/Faces" unique_id=1581110861]
+[node name="SlimeAttackedFace" type="Sprite2D" parent="Faces" unique_id=234407207]
 visible = false
 position = Vector2(35, 211)
 texture = ExtResource("28_ysqqr")
 
-[node name="JumpTimer" type="Timer" parent="PathFollow2D/Slime" unique_id=1948481824]
+[node name="JumpTimer" type="Timer" parent="." unique_id=1330559282]
 wait_time = 1.5
 autostart = true
-
-[connection signal="timeout" from="PathFollow2D/Slime/JumpTimer" to="PathFollow2D/Slime" method="_on_jump_timer_timeout"]

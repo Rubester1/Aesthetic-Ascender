@@ -6,12 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://ck3kwxhxfqieg" path="res://UI/heads_up_display.tscn" id="4_jcm6v"]
 [ext_resource type="PackedScene" uid="uid://br4yoppc30nxn" path="res://Assets/Objects/slime.tscn" id="5_fwxkx"]
 
-[sub_resource type="Curve2D" id="Curve2D_8fl8f"]
-
 [sub_resource type="Environment" id="Environment_fwxkx"]
 background_mode = 3
 glow_enabled = true
-glow_intensity = 0.7
+glow_intensity = 0.65
 glow_bloom = 1.0
 
 [node name="Game" type="Node2D" unique_id=1426227972]
@@ -41,7 +39,6 @@ zoom = Vector2(1.5, 1.5)
 
 [node name="Slime" parent="." unique_id=1646342851 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -80)
-curve = SubResource("Curve2D_8fl8f")
 
 [node name="Slime4" parent="." unique_id=1064192308 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -200)
@@ -54,7 +51,6 @@ position = Vector2(-200, -120)
 
 [node name="Slime5" parent="." unique_id=1766049985 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -80)
-curve = SubResource("Curve2D_8fl8f")
 
 [node name="Slime6" parent="." unique_id=830790051 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -200)
@@ -67,7 +63,6 @@ position = Vector2(-200, -120)
 
 [node name="Slime9" parent="." unique_id=549433250 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -80)
-curve = SubResource("Curve2D_8fl8f")
 
 [node name="Slime10" parent="." unique_id=687691034 instance=ExtResource("5_fwxkx")]
 position = Vector2(200, -200)
