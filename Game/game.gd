@@ -24,7 +24,7 @@ func summon_floor(floor_name):
 	if addedfloor:
 		addedfloor.queue_free()
 	
-	$Player.position = Vector2(0,-50)
+	$Player.position = Vector2(0,-35)
 	
 	addedfloor = floor_name.instantiate()
 	add_child(addedfloor)
@@ -32,71 +32,46 @@ func summon_floor(floor_name):
 	addedfloor.get_node("Door").travel.connect(next_floor)
 	
 	match floor_name:
-		tutorial: music_player.change_track(music_player.Soundtracks.INTERMISSION); print("playing intermission"); current_floor = 0
+		tutorial: timer.wait_time = 20; timer.start(); music_player.change_track(music_player.Soundtracks.INTERMISSION); print("playing intermission"); current_floor = 0;
 		floor1:
+			timer.wait_time = 90
+			timer.start()
 			music_player.change_track(music_player.Soundtracks.FRUTIGER_AERO);
 			print("playing frutiger");
 			current_floor = 1
 			
-			summon_enemy(slime, 260, -180)
+			
 			summon_enemy(slime, -260, -180)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
 			summon_enemy(slime, 260, -180)
-			summon_enemy(slime, -260, -180)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
-			summon_enemy(slime, 260, -180)
-			summon_enemy(slime, -260, -180)
 			summon_enemy(slime, 260, -80)
+			
+			await get_tree().create_timer(90.0/11.0).timeout
+			
 			summon_enemy(slime, -260, -80)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
-			summon_enemy(slime, 260, -180)
 			summon_enemy(slime, -260, -180)
+			
+			await get_tree().create_timer(90.0/11.0).timeout
+			
 			summon_enemy(slime, 260, -80)
-			summon_enemy(slime, -260, -80)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
 			summon_enemy(slime, 260, -180)
-			summon_enemy(slime, -260, -180)
-			summon_enemy(slime, 260, -80)
 			summon_enemy(slime, -260, -80)
-			summon_enemy(slime, 260, -45)
-			summon_enemy(slime, -260, 45)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
-			summon_enemy(slime, 260, -180)
-			summon_enemy(slime, -260, -180)
 			summon_enemy(slime, 260, -80)
-			summon_enemy(slime, -260, -80)
-			summon_enemy(slime, 260, -45)
-			summon_enemy(slime, -260, 45)
-			
-			await get_tree().create_timer(90.0/11.0).timeout
-			
-			summon_enemy(slime, 260, -180)
 			summon_enemy(slime, -260, -180)
-			summon_enemy(slime, 260, -80)
-			summon_enemy(slime, -260, -80)
-			summon_enemy(slime, 260, -45)
-			summon_enemy(slime, -260, 45)
-			summon_enemy(slime, 0, -180)
-			
-			await get_tree().create_timer(90.0/11.0).timeout
-			
-			summon_enemy(slime, 260, -180)
-			summon_enemy(slime, -260, -180)
-			summon_enemy(slime, 260, -80)
-			summon_enemy(slime, -260, -80)
-			summon_enemy(slime, 260, -45)
-			summon_enemy(slime, -260, 45)
-			summon_enemy(slime, 0, -180)
 			
 			await get_tree().create_timer(90.0/11.0).timeout
 			
@@ -112,15 +87,16 @@ func summon_floor(floor_name):
 			summon_enemy(slime, -475, -180)
 			summon_enemy(slime, 475, -180)
 			
-		floor2: music_player.change_track(music_player.Soundtracks.SCENECORE); print("playing scenecore"); current_floor = 2
-		floor3: music_player.change_track(music_player.Soundtracks.DECORA); print("playing decora"); current_floor = 3
+		floor2: timer.wait_time = 90; timer.start(); music_player.change_track(music_player.Soundtracks.SCENECORE); print("playing scenecore"); current_floor = 2;
+		floor3: timer.wait_time = 90; timer.start(); music_player.change_track(music_player.Soundtracks.DECORA); print("playing decora"); current_floor = 3;
 	
 	await timer.timeout
 	
 	var tween = create_tween()
-	tween.tween_property(music_player, "volume_db", -80, 1.0)
+	tween.tween_property(music_player, "volume_db", -80.0, 1.0)
+	await tween.finished
 	music_player.stop()
-	music_player.volume_db = 0
+	music_player.volume_db = 0.0
 	
 
 func next_floor():
