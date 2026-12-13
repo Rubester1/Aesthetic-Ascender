@@ -56,7 +56,7 @@ func hitboxes():
 	$AttackHitbox.monitorable = true
 	$AttackHitbox.monitoring = true
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.4).timeout
 	print("timeout")
 	
 	$AttackHitbox.monitorable = false

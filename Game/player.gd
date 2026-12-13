@@ -2,8 +2,11 @@ extends CharacterBody2D
 
 class_name Player
 
-var health: int = 50
+var health: float = 50
 @onready var HPBar: ColorRect = $HP
+
+var current_health: float = 50
+var previous_current_health: float = 50
 
 #signal take_damage(amount: float)
 signal touchingfloor
@@ -294,4 +297,3 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_groundslam_collision_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		body.damaged(damage_amount)
-  
