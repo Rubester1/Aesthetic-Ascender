@@ -1,7 +1,7 @@
 class_name KeybindChanging
 extends Control
 
-var defaults : Dictionary = {65 : "Left", 87 : "Jump", 68 : "Right"} #remove if no defaults but rn have this for testing
+var defaults : Dictionary = {65 : "Left", 87 : "Jump", 68 : "Right", KEY_SPACE : "Groundslam"} #remove if no defaults but rn have this for testing
 var keybinds : Dictionary
 
 enum BindStatus {
