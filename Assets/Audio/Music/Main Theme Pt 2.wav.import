@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ctdsyu5llgrl6"
+path="res://.godot/imported/Main Theme Pt 2.wav-0e9ff01eac1689c8cfd4cdf38ea40f75.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/Main Theme Pt 2.wav"
+dest_files=["res://.godot/imported/Main Theme Pt 2.wav-0e9ff01eac1689c8cfd4cdf38ea40f75.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

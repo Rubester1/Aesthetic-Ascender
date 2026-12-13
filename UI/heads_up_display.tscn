@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://ck3kwxhxfqieg"]
+
+[ext_resource type="Script" uid="uid://bslin51chy5xg" path="res://Assets/Scripts/heads_up_display.gd" id="1_5pj23"]
+[ext_resource type="Texture2D" uid="uid://b4l530gmk5f6k" path="res://Assets/Textures/dial.png" id="2_6e44g"]
+[ext_resource type="Texture2D" uid="uid://csjyxvqr63xxm" path="res://Assets/Textures/Dial Frames/0001.png" id="3_kmfrc"]
+[ext_resource type="Texture2D" uid="uid://exnjqks7nxup" path="res://Assets/Textures/Dial Frames/0002.png" id="4_wrl4b"]
+[ext_resource type="Texture2D" uid="uid://dg84kfd1b0p8l" path="res://Assets/Textures/Dial Frames/0003.png" id="5_54ev1"]
+[ext_resource type="Texture2D" uid="uid://dirnj0b4u645l" path="res://Assets/Textures/Dial Frames/0004.png" id="6_1gpem"]
+[ext_resource type="Texture2D" uid="uid://chu5y12y4xlpi" path="res://Assets/Textures/Dial Frames/0005.png" id="7_bqbil"]
+[ext_resource type="Texture2D" uid="uid://bc5cg6rxgxr3s" path="res://Assets/Textures/Dial Frames/0006.png" id="8_hsr61"]
+[ext_resource type="Texture2D" uid="uid://jto2w1xtcv72" path="res://Assets/Textures/Dial Frames/0007.png" id="9_2vngc"]
+[ext_resource type="Texture2D" uid="uid://cugxcy52f31ro" path="res://Assets/Textures/Dial Frames/0008.png" id="10_g1gnv"]
+[ext_resource type="Texture2D" uid="uid://cuofd4ux5irk7" path="res://Assets/Textures/Dial Frames/0009.png" id="11_wwedx"]
+[ext_resource type="Texture2D" uid="uid://b3vaq5wx5fepu" path="res://Assets/Textures/Dial Frames/0010.png" id="12_mhf7g"]
+[ext_resource type="Texture2D" uid="uid://cdjinvghcpy1i" path="res://Assets/Textures/Dial Frames/0011.png" id="13_0yf23"]
+[ext_resource type="Texture2D" uid="uid://d0rm8jgyi67el" path="res://Assets/Textures/Dial Frames/0012.png" id="14_fbckf"]
+[ext_resource type="Texture2D" uid="uid://cu2sivm6p8iyy" path="res://Assets/Textures/Dial Frames/0013.png" id="15_12avs"]
+[ext_resource type="Texture2D" uid="uid://dppfpu6ovswlo" path="res://Assets/Textures/Dial Frames/0014.png" id="16_c5bka"]
+[ext_resource type="Texture2D" uid="uid://dsadq5urgaglb" path="res://Assets/Textures/Dial Frames/0015.png" id="17_5l4hf"]
+[ext_resource type="Texture2D" uid="uid://h4y16i1v8jjn" path="res://Assets/Textures/Dial Frames/0016.png" id="18_dvcm6"]
+[ext_resource type="Texture2D" uid="uid://dwhi2hbv8ksk6" path="res://Assets/Textures/Dial Frames/0017.png" id="19_qqps8"]
+[ext_resource type="Texture2D" uid="uid://8xb6eny8yc4v" path="res://Assets/Textures/Dial Frames/0018.png" id="20_ecarc"]
+[ext_resource type="Texture2D" uid="uid://bhdeyx8m0mt45" path="res://Assets/Textures/Dial Frames/0019.png" id="21_lwfoi"]
+[ext_resource type="Texture2D" uid="uid://cw5w0duijy8eq" path="res://Assets/Textures/Dial Frames/0020.png" id="22_hw77y"]
+[ext_resource type="Texture2D" uid="uid://bt2x06u2wa7ik" path="res://Assets/Textures/Dial Frames/0021.png" id="23_ipixb"]
+[ext_resource type="Texture2D" uid="uid://blf8cr525nhk3" path="res://Assets/Textures/Dial Frames/0022.png" id="24_sk323"]
+[ext_resource type="Texture2D" uid="uid://dqr0wssu2hlau" path="res://Assets/Textures/Dial Frames/0023.png" id="25_bpvo6"]
+[ext_resource type="Texture2D" uid="uid://0ejav0xkoxpp" path="res://Assets/Textures/Dial Frames/0024.png" id="26_4cv8j"]
+[ext_resource type="Texture2D" uid="uid://clyg6ewyawiue" path="res://Assets/Textures/hourglass.png" id="27_kmfrc"]
+
+[sub_resource type="GDScript" id="GDScript_rxjn2"]
+script/source = "extends Control
+
+@export var max_angle_deg: float
+@export var min_angle_deg: float
+@export var switch_sec: float
+
+signal new_level(level: int)
+
+var current_level = 1
+
+## Sets the level for the dial.
+func set_dial_level(level: int) -> void:
+	if current_level != level:
+		var angle = lerp(min_angle_deg, max_angle_deg, (level-1)/10.0)
+		# $DialKnob.rotation_degrees = angle
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.tween_property($DialKnob, \"rotation_degrees\", angle, switch_sec)
+		
+		new_level.emit(level)
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rxjn2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kmfrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wrl4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_54ev1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1gpem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bqbil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hsr61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2vngc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_g1gnv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wwedx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_mhf7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0yf23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_fbckf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_12avs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_c5bka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_5l4hf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_dvcm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_qqps8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ecarc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_lwfoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_hw77y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ipixb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_sk323")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_bpvo6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_4cv8j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_6e44g"]
+script/source = "extends AnimatedSprite2D
+
+# Play on ready. 
+func _ready() -> void:
+	play()
+"
+
+[sub_resource type="GDScript" id="GDScript_k35mi"]
+script/source = "extends Control
+
+## Update time remaining live.
+func _process(_delta: float) -> void:
+	var time = $LevelTimer.time_left
+	$TimeRemaining.text = \"%02d:%02d\" % [time/60, int(time) % 60]
+"
+
+[node name="HeadsUpDisplay" type="Control" unique_id=1796984466]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_5pj23")
+
+[node name="Dial" type="Control" parent="." unique_id=315151782]
+anchors_preset = 0
+offset_left = 1741.0
+offset_top = 924.99994
+offset_right = 1741.0
+offset_bottom = 924.99994
+scale = Vector2(0.175, 0.175)
+script = SubResource("GDScript_rxjn2")
+max_angle_deg = 260.0
+switch_sec = 0.5
+
+[node name="DialKnob" type="Sprite2D" parent="Dial" unique_id=339171948]
+position = Vector2(0, 0.0003487723)
+texture = ExtResource("2_6e44g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dial" unique_id=105764768]
+position = Vector2(0, -4.7619047)
+sprite_frames = SubResource("SpriteFrames_rxjn2")
+frame_progress = 0.4614384
+script = SubResource("GDScript_6e44g")
+
+[node name="Hourglass" type="Control" parent="." unique_id=1551186955]
+anchors_preset = 0
+offset_left = 95.00001
+offset_top = 970.99994
+offset_right = 135.00002
+offset_bottom = 1010.99994
+scale = Vector2(4.33, 4.33)
+script = SubResource("GDScript_k35mi")
+
+[node name="LevelTimer" type="Timer" parent="Hourglass" unique_id=581209599]
+wait_time = 20.0
+autostart = true
+
+[node name="HourglassSprite" type="Sprite2D" parent="Hourglass" unique_id=1833569594]
+texture = ExtResource("27_kmfrc")
+
+[node name="TimeRemaining" type="Label" parent="Hourglass" unique_id=1336375095]
+layout_mode = 0
+offset_left = 19.399536
+offset_top = -6.9283924
+offset_right = 61.399536
+offset_bottom = 16.071608
+text = "10:00"
+
+[connection signal="new_level" from="Dial" to="." method="_on_dial_new_level"]

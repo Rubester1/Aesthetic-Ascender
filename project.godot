@@ -8,16 +8,21 @@
 
 config_version=5
 
+[GD-Sync]
+
+version="1.0.2"
+
 [application]
 
 config/name="Tower Rougelike Cranked to 11"
-run/main_scene="uid://5qakai484bfa"
+run/main_scene="uid://crxg2t255nm32"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://Assets/Textures/icon.svg"
 
 [autoload]
 
 CursorNode="*uid://mc2v73ew2f72"
+GDSync="*uid://cgo4kiocg4a4a"
 
 [display]
 
@@ -25,6 +30,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
 
 [input]
 

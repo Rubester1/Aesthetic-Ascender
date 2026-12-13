@@ -16,8 +16,10 @@ script = ExtResource("1_8ubmk")
 
 [node name="Keyboard" type="Control" parent="." unique_id=1269074061]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 102.0
+offset_top = 450.0
+offset_right = 142.0
+offset_bottom = 490.0
 theme = SubResource("Theme_e55fe")
 script = ExtResource("1_g5f58")
 key_scene = ExtResource("2_lfk88")
