@@ -269,11 +269,11 @@ func _on_area_2d_area_entered(_area: Area2D) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	# print(body)
-	if body.name.begins_with("Slime"):
+	if body.is_in_group("Enemy"):
 		body.damaged(damage_amount)
 
 
 func _on_groundslam_collision_body_entered(body: Node2D) -> void:
-	if body.name.begins_with("Slime"):
+	if body.is_in_group("Enemy"):
 		body.damaged(damage_amount)
   
