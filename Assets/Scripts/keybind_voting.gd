@@ -8,7 +8,7 @@ signal vote_ended(winner: Key)
 var votes: Dictionary[int, Key]
 ## Action being voted on
 var actionvon: String = ""
-var keybind_interface: Keybind_changing
+var keybind_interface: KeybindChanging
 var status: VoteStatus = VoteStatus.NO_VOTE
 var BindStatus := keybind_interface.BindStatus
 
