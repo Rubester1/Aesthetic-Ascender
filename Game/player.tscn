@@ -92,8 +92,11 @@ func _ready() -> void: #test for cursor cycling
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(\"Dash\"):
-		pass
-
+		if mouse_pos.x > position.x:
+			velocity.x = 4000
+		if mouse_pos.x < position.x:
+			velocity.x = -4000
+	
 	if Input.is_action_just_pressed(\"Summon Clipper\") and clippersummoned == false:
 		pass
 	if Input.is_action_just_released(\"Summon Clipper\"):
