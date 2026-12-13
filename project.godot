@@ -8,16 +8,21 @@
 
 config_version=5
 
+[GD-Sync]
+
+version="1.0.2"
+
 [application]
 
 config/name="Tower Rougelike Cranked to 11"
 run/main_scene="uid://5qakai484bfa"
-config/features=PackedStringArray("4.8", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://Assets/Textures/icon.svg"
 
 [autoload]
 
 CursorNode="*uid://mc2v73ew2f72"
+GDSync="*uid://cgo4kiocg4a4a"
 
 [display]
 
@@ -25,6 +30,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GD-Sync/plugin.cfg")
 
 [input]
 
@@ -50,89 +59,23 @@ Sprint={
 }
 MainAttack={
 "deadzone": 0.2,
-"events": [Object(InputEventMouseButton,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"button_mask": 1,
-"position": Vector2(328, 26),
-"global_position": Vector2(337, 74),
-"factor": 1.0,
-"button_index": 1,
-"canceled": false,
-"pressed": true,
-"double_click": false,
-"script": null
-)]
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(328, 26),"global_position":Vector2(337, 74),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
 }
 SpecialAttack={
 "deadzone": 0.2,
-"events": [Object(InputEventMouseButton,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"button_mask": 2,
-"position": Vector2(262, 9),
-"global_position": Vector2(271, 57),
-"factor": 1.0,
-"button_index": 2,
-"canceled": false,
-"pressed": true,
-"double_click": false,
-"script": null
-)]
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(262, 9),"global_position":Vector2(271, 57),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
 }
 "Equip Sword"={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 49,
-"key_label": 0,
-"unicode": 49,
-"location": 0,
-"echo": false,
-"script": null
-)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":49,"key_label":0,"unicode":49,"location":0,"echo":false,"script":null)
+]
 }
 "Equip Bow"={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 50,
-"key_label": 0,
-"unicode": 50,
-"location": 0,
-"echo": false,
-"script": null
-)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":50,"key_label":0,"unicode":50,"location":0,"echo":false,"script":null)
+]
 }
 
 [physics]

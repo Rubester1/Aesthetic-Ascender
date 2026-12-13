@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://qqntr50opn5l"]
+
+[ext_resource type="AudioStream" uid="uid://ckmvhyn6t8scm" path="res://Assets/Audio/Music/Main Theme Pt 1.wav" id="1_jurtx"]
+[ext_resource type="AudioStream" uid="uid://ctdsyu5llgrl6" path="res://Assets/Audio/Music/Main Theme Pt 2.wav" id="2_3cqht"]
+[ext_resource type="AudioStream" uid="uid://dacsxynwqtuvk" path="res://Assets/Audio/Music/Intermission.wav" id="3_8tsmk"]
+[ext_resource type="AudioStream" uid="uid://cr6q48w4xopig" path="res://Assets/Audio/Music/Frutiger Aero.wav" id="4_6chtt"]
+[ext_resource type="AudioStream" uid="uid://b41deu1gjs2mu" path="res://Assets/Audio/Music/Weirdcore Theme.wav" id="5_un4ih"]
+[ext_resource type="AudioStream" uid="uid://c4lfhnow2gdtp" path="res://Assets/Audio/Music/Decora Theme.wav" id="6_620xj"]
+[ext_resource type="AudioStream" uid="uid://d2r70th25sb2" path="res://Assets/Audio/Music/Scenecore.wav" id="7_5mc57"]
+
+[sub_resource type="GDScript" id="GDScript_776em"]
+script/source = "extends AudioStreamPlayer
+
+enum Soundtracks {
+	MAIN_MENU_1,
+	MAIN_MENU_2,
+	INTERMISSION,
+	FRUTIGER_AERO,
+	WEIRDCORE,
+	DECORA,
+	SCENECORE
+}
+
+@export var audio_streams: Dictionary[Soundtracks, AudioStream]
+
+func change_track(track: Soundtracks) -> void:
+	stream = audio_streams[track]
+
+func _ready() -> void:
+	change_track(Soundtracks.MAIN_MENU_1)
+"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=547777160]
+script = SubResource("GDScript_776em")
+audio_streams = Dictionary[int, AudioStream]({
+0: ExtResource("1_jurtx"),
+1: ExtResource("2_3cqht"),
+2: ExtResource("3_8tsmk"),
+3: ExtResource("4_6chtt"),
+4: ExtResource("5_un4ih"),
+5: ExtResource("6_620xj"),
+6: ExtResource("7_5mc57")
+})
