@@ -21,6 +21,7 @@ var GRAVITY = Vector2(0, 980)
 var COYOTE_DURATION: float = 0.12
 var COYOTE_TIME: float = 0.0
 var TWIRL_CD: float = 2.0 # CD = Cooldown
+var GROUNDSLAM_CD: float = 0.0
 var STAMINA: int = 100
 var moving_direction: String = \"\"
 # var calculate_velocity_x: bool = true
@@ -28,7 +29,7 @@ var disable_left: bool = false
 var disable_right: bool = false
 
 @onready var wjtimer: Timer = $WJTimer # WJ stands for Wall Jump for those who just joined the stream btw
-
+@onready var cooldowntext = $CooldownDisplay
 # ALL WEAPONS
 var mouse_pos = get_global_mouse_position()
 var current_weapon: String = \"Sword\"
@@ -83,8 +84,11 @@ func _ready() -> void: #test for cursor cycling
 	disable_gs_collider()
 	top_level = true
 
-
 func _physics_process(delta: float) -> void:
+	
+	if GROUNDSLAM_CD == 0.0 and cooldowntext.text == \"groundslam on cooldown...\":
+			cooldowntext.text = \"\"
+	
 	# Add the gravity.
 	
 	if is_on_floor():
@@ -93,12 +97,16 @@ func _physics_process(delta: float) -> void:
 	
 	elif not is_on_floor():
 		# GROUNDSLAM CODE (working)
-		if Input.is_action_just_pressed(\"Groundslam\") and COYOTE_TIME < 0.12:
-			damage_amount = 15.0
-			enable_gs_collider()
-			velocity.y = 2000
-			await touchingfloor
-			disable_gs_collider()
+		if Input.is_action_just_pressed(\"Groundslam\"):
+			if GROUNDSLAM_CD == 0.0:
+				damage_amount = 15.0
+				enable_gs_collider()
+				velocity.y = 2000
+				await touchingfloor
+				disable_gs_collider()
+				GROUNDSLAM_CD = 3.0
+			elif GROUNDSLAM_CD >= 0.0:
+				cooldowntext.text = \"groundslam on cooldown...\"
 
 		# WALLJUMP CODE
 		if is_on_wall_only() and velocity.y > 0 and (Input.is_action_pressed(\"Left\") or Input.is_action_pressed(\"Right\")):
@@ -160,6 +168,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 	move_and_slide()
+	
+
 
 var facing_direction: int = 1
 
@@ -167,6 +177,11 @@ func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
 	#if TWIRL_CD != 2.0:
 		#TWIRL_CD += 0.1
+	
+	if GROUNDSLAM_CD != 0.0:
+		GROUNDSLAM_CD -= 0.01
+	if GROUNDSLAM_CD < 0.0:
+		GROUNDSLAM_CD = 0.0
 	
 	# Handles weapon swapping
 	if Input.is_action_just_pressed(\"Equip Sword\"):
@@ -424,6 +439,14 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Groundslam Collision" unique_id=1634227474]
 position = Vector2(-0.5, 38)
 shape = SubResource("RectangleShape2D_oyrjc")
+
+[node name="CooldownDisplay" type="RichTextLabel" parent="." unique_id=562950889]
+offset_left = -168.0
+offset_top = -100.0
+offset_right = 199.0
+offset_bottom = -16.0
+theme_override_font_sizes/normal_font_size = 20
+fit_content = true
 
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]
