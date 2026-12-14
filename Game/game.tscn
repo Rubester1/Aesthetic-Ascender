@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cvi07j2k371ar" path="res://Game/player.tscn" id="2_1r4le"]
 [ext_resource type="PackedScene" uid="uid://cpwg0rtt8eqgr" path="res://UI/keybind_changing.tscn" id="3_7raqb"]
 [ext_resource type="PackedScene" uid="uid://ck3kwxhxfqieg" path="res://UI/heads_up_display.tscn" id="4_jcm6v"]
+[ext_resource type="Script" uid="uid://c1qctoofu0hea" path="res://Game/tutorial.gd" id="5_fwxkx"]
 
 [sub_resource type="Environment" id="Environment_fwxkx"]
 background_mode = 3
@@ -38,3 +39,13 @@ zoom = Vector2(1.5, 1.5)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=673359133]
 environment = SubResource("Environment_fwxkx")
+
+[node name="Tutorial" type="RichTextLabel" parent="." unique_id=447827214]
+z_index = 2
+z_as_relative = false
+offset_left = -247.0
+offset_top = 128.0
+offset_right = 388.0
+offset_bottom = 232.0
+theme_override_font_sizes/normal_font_size = 32
+script = ExtResource("5_fwxkx")
