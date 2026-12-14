@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://vy1t6rjtkjqa" path="res://Assets/Image Sequences/Green Slime/0024.png" id="25_3toui"]
 [ext_resource type="Texture2D" uid="uid://cyim3ne40d4ic" path="res://Assets/Textures/Slime Aggro Face.png" id="27_5ah1a"]
 [ext_resource type="Texture2D" uid="uid://6toolh77oxfk" path="res://Assets/Textures/Slime Attacked Face.png" id="28_ysqqr"]
+[ext_resource type="Texture2D" uid="uid://cy3varagba8rl" path="res://Assets/Textures/Slime Dizzy Face.png" id="29_o5r6b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(39, 25)
@@ -199,6 +200,11 @@ texture = ExtResource("27_5ah1a")
 visible = false
 position = Vector2(35, 211)
 texture = ExtResource("28_ysqqr")
+
+[node name="SlimeDizzyFace" type="Sprite2D" parent="Faces" unique_id=611622209]
+visible = false
+position = Vector2(39.999996, 179.99998)
+texture = ExtResource("29_o5r6b")
 
 [node name="JumpTimer" type="Timer" parent="." unique_id=1330559282]
 wait_time = 1.5

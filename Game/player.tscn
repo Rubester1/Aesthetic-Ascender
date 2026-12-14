@@ -184,8 +184,11 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n07e0"]
+size = Vector2(17.287476, 42.251945)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyrjc"]
-size = Vector2(35, 18)
+size = Vector2(32, 15)
 
 [sub_resource type="Animation" id="Animation_oah4x"]
 length = 0.001
@@ -282,25 +285,38 @@ position = Vector2(15, 0)
 rotation = 1.0298684
 scale = Vector2(1.25, 1.25)
 
-[node name="BowString" type="AnimatedSprite2D" parent="Flippables/Bow" unique_id=725723143]
-position = Vector2(5.999998, 0.5999994)
-scale = Vector2(0.99999994, 0.99999994)
+[node name="Group" type="Node2D" parent="Flippables/Bow" unique_id=1176962815]
+
+[node name="BowString" type="AnimatedSprite2D" parent="Flippables/Bow/Group" unique_id=725723143]
+position = Vector2(5.999997, 0.5999994)
+scale = Vector2(0.9999999, 0.9999999)
 sprite_frames = SubResource("SpriteFrames_55vsq")
 animation = &"shoot"
 frame = 4
 frame_progress = 1.0
 
-[node name="Bow" type="Sprite2D" parent="Flippables/Bow" unique_id=754517106]
-position = Vector2(5.999998, 0.5999994)
-scale = Vector2(0.99999994, 0.99999994)
+[node name="Bow" type="Sprite2D" parent="Flippables/Bow/Group" unique_id=754517106]
+position = Vector2(5.999997, 0.5999994)
+scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("6_oyrjc")
+
+[node name="Area2D" type="Area2D" parent="Flippables/Bow/Group/Bow" unique_id=62077312]
+position = Vector2(-5.999999, -0.5999994)
+scale = Vector2(1.0000002, 1.0000002)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flippables/Bow/Group/Bow/Area2D" unique_id=962870936]
+position = Vector2(6.4482718, -7.6293945e-06)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_n07e0")
 
 [node name="Groundslam Collision" type="Area2D" parent="." unique_id=392607168]
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Groundslam Collision" unique_id=1634227474]
-position = Vector2(-0.5, 38)
+position = Vector2(0, 36.5)
 shape = SubResource("RectangleShape2D_oyrjc")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1044931256]
@@ -374,6 +390,7 @@ shape = SubResource("RectangleShape2D_wxy0c")
 [connection signal="timeout" from="WJTimer" to="." method="_on_wj_timer_timeout"]
 [connection signal="area_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Flippables/SwordHandle/Sword/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Flippables/Bow/Group/Bow/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Groundslam Collision" to="." method="_on_groundslam_collision_body_entered"]
 [connection signal="animation_finished" from="Clipper/TextureRect/AnimationPlayer" to="Clipper" method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Clipper/Area2D" to="." method="_on_area_2d_body_entered"]

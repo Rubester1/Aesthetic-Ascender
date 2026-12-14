@@ -27,5 +27,6 @@ shape = SubResource("RectangleShape2D_weu4c")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=743439243]
+visible = false
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_weu4c")

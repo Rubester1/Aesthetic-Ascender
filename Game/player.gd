@@ -2,8 +2,12 @@ extends CharacterBody2D
 
 class_name Player
 
+signal player_died
+
 var health: float = 50
 @onready var HPBar: ColorRect = $HP
+var invincible: bool = false
+var frozen: bool = true
 
 var current_health: float = 50
 var previous_current_health: float = 50
@@ -39,7 +43,7 @@ var bow_unlocked: bool = true
 
 # SWORD
 @onready var SwordHandle: Node2D = $"Flippables/SwordHandle"
-@onready var SwordHitbox: Area2D = SwordHandle.get_node("Sword").get_node("Area2D")
+@onready var SwordHitbox: Area2D = SwordHandle.get_node("Sword/Area2D")
 
 func disable_sword_collider():
 	SwordHitbox.monitorable = false
@@ -51,7 +55,17 @@ func enable_sword_collider():
 
 # BOW
 @onready var Bow: Node2D = $"Flippables/Bow"
-@onready var BowString: AnimatedSprite2D = Bow.get_node("BowString")
+@onready var BowString: AnimatedSprite2D = Bow.get_node("Group/BowString")
+@onready var BowHitbox: Area2D = Bow.get_node("Group/Bow/Area2D")
+@onready var BowGroup: Node2D = Bow.get_node("Group")
+
+func bow_collider(enable: bool):
+	if enable:
+		BowHitbox.monitorable = true
+		BowHitbox.monitoring = true
+	elif not enable:
+		BowHitbox.monitorable = false
+		BowHitbox.monitoring = false
 
 var arrow: PackedScene = preload("res://Assets/Objects/arrow.tscn")
 
@@ -68,6 +82,10 @@ var arrow: PackedScene = preload("res://Assets/Objects/arrow.tscn")
 func disable_gs_collider():
 	GroundslamHitbox.monitorable = false
 	GroundslamHitbox.monitoring = false
+	
+	await get_tree().create_timer(0.1).timeout
+	
+	invincible = false
 
 func enable_gs_collider():
 	GroundslamHitbox.monitorable = true
@@ -79,6 +97,7 @@ func _ready() -> void: #test for cursor cycling
 	CursorNode.ctimer.start()
 	disable_sword_collider()
 	disable_gs_collider()
+	bow_collider(false)
 	top_level = true
 
 
@@ -91,12 +110,16 @@ func _physics_process(delta: float) -> void:
 	
 	elif not is_on_floor():
 		# GROUNDSLAM CODE (working)
-		if Input.is_action_just_pressed("Groundslam") and COYOTE_TIME < 0.12:
+		if Input.is_action_just_pressed("Groundslam") and COYOTE_TIME < 0.12 and not invincible:
 			damage_amount = 15.0
+			invincible = true
+			print(invincible)
 			enable_gs_collider()
 			velocity.y = 2000
 			await touchingfloor
 			disable_gs_collider()
+			
+			
 
 		# WALLJUMP CODE
 		if is_on_wall_only() and velocity.y > 0 and (Input.is_action_pressed("Left") or Input.is_action_pressed("Right")):
@@ -137,7 +160,7 @@ func _physics_process(delta: float) -> void:
 			#velocity.y -= 0.9 * velocity.y
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and COYOTE_TIME > 0:
+	if Input.is_action_just_pressed("Jump") and COYOTE_TIME > 0 and not frozen:
 		velocity.y = JUMP_VELOCITY
 		COYOTE_TIME = 0.0
 	
@@ -152,7 +175,7 @@ func _physics_process(delta: float) -> void:
 		#move_and_slide()
 		#return
 	
-	if direction:
+	if direction and not frozen:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -164,14 +187,17 @@ var facing_direction: int = 1
 func damaged(amount):
 	#if being_damaged == true:
 	# print(amount)
-	health-=amount
-	var _tween = create_tween().tween_property($Flippables, "modulate", Color(0.8,0,0), 0)
-	var _tween2 = create_tween().tween_property($Flippables, "modulate", Color(1,1,1), 0.25)
+	if invincible == false:
+		health-=amount
+		var _tween = create_tween().tween_property($Flippables, "modulate", Color(0.8,0,0), 0)
+		var _tween2 = create_tween().tween_property($Flippables, "modulate", Color(1,1,1), 0.25)
 	
 	#velocity = Vector2(amount*direction*20, -100)
 	
 	if health <= 0:
-		print("died")
+		player_died.emit()
+		health = 50
+		#print("died")
 
 func _process(_delta: float) -> void:
 	## Constantly increase this so the Twirl Cooldown goes immediately after a twirl is used
@@ -257,6 +283,27 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_just_pressed("SpecialAttack") and not bow_cd:
 			bow_cd = true
 			
+			# -1 is the stun damage amount
+			damage_amount = -1
+			
+			var whacktweenposition = create_tween().tween_property(BowGroup, "position", Vector2(8, -1), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var _whacktweenrotate = create_tween().tween_property(BowGroup, "rotation", deg_to_rad(-15), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await whacktweenposition.finished
+			
+			bow_collider(true)
+			
+			var whacktweenrotate2 = create_tween().tween_property(BowGroup, "rotation", deg_to_rad(110), 0.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await whacktweenrotate2.finished
+			
+			bow_collider(false)
+			
+			var whacktweenrotate3 = create_tween().tween_property(BowGroup, "rotation", deg_to_rad(55), 0.1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await whacktweenrotate3.finished
+			
+			var whacktweenpositionreset = create_tween().tween_property(BowGroup, "position", Vector2(0,0), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			var _whacktweenrotatereset = create_tween().tween_property(BowGroup, "rotation", 0, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+			await whacktweenpositionreset.finished
+			
 			bow_cd = false
 	
 	#elif current_weapon == "Sword":
@@ -297,3 +344,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_groundslam_collision_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy"):
 		body.damaged(damage_amount)
+		velocity.y = -450

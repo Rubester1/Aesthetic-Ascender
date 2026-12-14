@@ -17,13 +17,15 @@ var slime: PackedScene = preload("res://Assets/Objects/slime.tscn")
 
 func summon_enemy(type, x, y):
 	var this_enemy = type.instantiate()
-	add_child(this_enemy)
+	addedfloor.add_child(this_enemy)
 	this_enemy.global_position = Vector2(x, y)
 
-func summon_floor(floor_name):
+func summon_floor(floor_name, reset_music = true):
 	if addedfloor:
 		addedfloor.queue_free()
 	
+	$Player.frozen = true
+	$Player.velocity = Vector2(0,0)
 	$Player.position = Vector2(0,-30)
 	
 	addedfloor = floor_name.instantiate()
@@ -31,13 +33,15 @@ func summon_floor(floor_name):
 	
 	addedfloor.get_node("Door").travel.connect(next_floor)
 	
+	$Player.frozen = false
+	
 	match floor_name:
-		tutorial: timer.wait_time = 20; timer.start(); music_player.change_track(music_player.Soundtracks.INTERMISSION); print("playing intermission"); current_floor = 0;
+		tutorial: timer.wait_time = 20; timer.start(); if reset_music: music_player.change_track(music_player.Soundtracks.INTERMISSION); if reset_music: print("playing intermission"); current_floor = 0;
 		floor1:
 			timer.wait_time = 90
 			timer.start()
-			music_player.change_track(music_player.Soundtracks.FRUTIGER_AERO);
-			print("playing frutiger");
+			if reset_music: music_player.change_track(music_player.Soundtracks.FRUTIGER_AERO);
+			if reset_music: print("playing frutiger");
 			current_floor = 1
 			
 			
@@ -87,8 +91,8 @@ func summon_floor(floor_name):
 			summon_enemy(slime, -475, -180)
 			summon_enemy(slime, 475, -180)
 			
-		floor2: timer.wait_time = 90; timer.start(); music_player.change_track(music_player.Soundtracks.SCENECORE); print("playing scenecore"); current_floor = 2;
-		floor3: timer.wait_time = 90; timer.start(); music_player.change_track(music_player.Soundtracks.DECORA); print("playing decora"); current_floor = 3;
+		floor2: timer.wait_time = 90; timer.start(); if reset_music: music_player.change_track(music_player.Soundtracks.SCENECORE); if reset_music: print("playing scenecore"); current_floor = 2;
+		floor3: timer.wait_time = 90; timer.start(); if reset_music: music_player.change_track(music_player.Soundtracks.DECORA); if reset_music: print("playing decora"); current_floor = 3;
 	
 	await timer.timeout
 	
@@ -106,5 +110,13 @@ func next_floor():
 		2: summon_floor(floor3)
 		3: print("not yet")
 
+func on_death():
+	match current_floor:
+		0: summon_floor(tutorial, false)
+		1: summon_floor(floor1, false)
+		2: summon_floor(floor2, false)
+		3: summon_floor(floor3, false)
+
 func _ready() -> void:
+	$Player.player_died.connect(on_death)
 	summon_floor(tutorial)
