@@ -146,6 +146,7 @@
 [ext_resource type="Texture2D" uid="uid://cf2h38y6dga8g" path="res://Assets/Image Sequences/CreditsNew/0046.png" id="143_bxaqg"]
 [ext_resource type="Texture2D" uid="uid://dsldlxjsqlb4n" path="res://Assets/Image Sequences/CreditsNew/0047.png" id="144_kwiyy"]
 [ext_resource type="Texture2D" uid="uid://bqng81eqngd5r" path="res://Assets/Image Sequences/CreditsNew/0048.png" id="145_6rihk"]
+[ext_resource type="Texture2D" uid="uid://b0puj1bytwyeb" path="res://Assets/Textures/CreditsVennDiagram.png" id="151_0opwt"]
 [ext_resource type="Texture2D" uid="uid://ci400am2d1uh5" path="res://Assets/Textures/pill.png" id="173_0opwt"]
 [ext_resource type="Texture2D" uid="uid://ckey3kkkmkm4" path="res://Assets/Textures/tower.png" id="174_tv3a7"]
 [ext_resource type="Texture2D" uid="uid://txvrjkyrpixn" path="res://Assets/Textures/board.png" id="254_llf40"]
@@ -779,7 +780,6 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("174_tv3a7")
 
 [node name="Credits" type="Control" parent="." unique_id=1814793683]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -788,6 +788,15 @@ offset_bottom = 40.0
 position = Vector2(960, 540)
 scale = Vector2(0.895, 1)
 texture = ExtResource("254_llf40")
+
+[node name="Venn Diagram" type="TextureRect" parent="Credits" unique_id=917646370]
+layout_mode = 0
+offset_left = 412.00003
+offset_top = 153.00002
+offset_right = 1437.0
+offset_bottom = 903.0
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("151_0opwt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Credits" unique_id=994281423]
 position = Vector2(1478, 166)
