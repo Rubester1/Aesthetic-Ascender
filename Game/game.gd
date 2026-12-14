@@ -24,7 +24,7 @@ func summon_floor(floor_name):
 	if addedfloor:
 		addedfloor.queue_free()
 	
-	$Player.position = Vector2(0,-35)
+	$Player.position = Vector2(0,-30)
 	
 	addedfloor = floor_name.instantiate()
 	add_child(addedfloor)
@@ -92,11 +92,11 @@ func summon_floor(floor_name):
 	
 	await timer.timeout
 	
-	var tween = create_tween()
-	tween.tween_property(music_player, "volume_db", -80.0, 1.0)
-	await tween.finished
-	music_player.stop()
-	music_player.volume_db = 0.0
+	#var tween = create_tween()
+	#tween.tween_property(music_player, "volume_db", -80.0, 1.0)
+	#await tween.finished
+	#music_player.stop()
+	#music_player.volume_db = 0.0
 	
 
 func next_floor():

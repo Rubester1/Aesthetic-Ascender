@@ -17,3 +17,5 @@ func _process(_delta: float) -> void:
 
 func unlock():
 	unlocked = true
+	$PlaceholderDoor.visible = false
+	$DoorOpen.visible = true

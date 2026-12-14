@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1vhooimgkfva" path="res://Assets/Scripts/door.gd" id="1_weu4c"]
 [ext_resource type="Texture2D" uid="uid://bd48y6i2ag10i" path="res://Assets/Textures/PlaceholderDoor.png" id="1_wiqrt"]
+[ext_resource type="Texture2D" uid="uid://ckfheycsomcjb" path="res://Assets/Textures/Door Open.png" id="3_vnoi1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_weu4c"]
 size = Vector2(76, 92)
@@ -12,6 +13,10 @@ script = ExtResource("1_weu4c")
 
 [node name="PlaceholderDoor" type="Sprite2D" parent="." unique_id=475015150]
 texture = ExtResource("1_wiqrt")
+
+[node name="DoorOpen" type="Sprite2D" parent="." unique_id=1602848035]
+visible = false
+texture = ExtResource("3_vnoi1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=477660340]
 visible = false
